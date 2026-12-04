@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DFBFA0">
+<title>Nueva contraseña · Lynen</title>
+<link rel="icon" type="image/png" href="/favicon-v4.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Same system as the app and the landing: sand and terracotta, cobalt only on the main action. */
+:root{--bg:#DFBFA0;--ink:#7A3E26;--accent:#0C45B0;--on-accent:#FBF1E6;--card:#E9D1B8;--card-hi:#F3E3D2;--line:#C9A27E;--danger:#A3271A;
+  --display:"Gloock",Georgia,serif;--sans:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:440px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:24px}
+.logo{display:block;width:104px;height:auto}
+h1{margin:16px 0 0;font:400 clamp(2.25rem,9vw,2.75rem)/1.08 var(--display);letter-spacing:-.01em}
+p{margin:0}
+form{display:flex;flex-direction:column;gap:16px}
+label{font-weight:500;font-size:.875rem;display:block;margin-bottom:8px}
+.field{position:relative}
+input{width:100%;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card-hi);color:var(--ink);padding:0 64px 0 16px;font:400 1rem var(--sans)}
+input:focus{outline:3px solid var(--accent);outline-offset:2px}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.show{position:absolute;right:6px;top:6px;min-width:44px;height:44px;border:0;background:none;color:var(--ink);font:500 .8125rem var(--sans);text-decoration:underline;cursor:pointer;border-radius:12px}
+.rules{list-style:none;margin:0;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:grid;gap:6px;font-size:.875rem}
+.rules li{display:flex;gap:10px;align-items:center}
+.rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.rules li.ok::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%23DFBFA0' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.error{color:var(--danger);font-size:.875rem;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:999px;border:0;background:var(--accent);color:var(--on-accent);font:600 1rem var(--sans);cursor:pointer;text-decoration:none;box-shadow:0 10px 30px -12px var(--accent);transition:transform .15s ease}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgb(251 241 230 / .35);border-top-color:var(--on-accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{border-radius:20px;background:var(--ink);color:var(--card-hi);padding:18px 20px}
+.notice b{display:block;color:var(--bg);font-weight:600;margin-bottom:2px}
+.done{display:flex;flex-direction:column;gap:16px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.check svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+a{color:inherit}
+footer{padding:20px;text-align:center;font-size:.8125rem;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check svg path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<main>
+  <a href="/" aria-label="Lynen"><img class="logo" src="/lynen-logo-v4.png" alt="Lynen" width="104" height="39"></a>
+
+  <section id="form-view" aria-live="polite">
+    <h1 data-i18n="title">Elige una contraseña nueva</h1>
+    <p style="margin-top:12px" data-i18n="sub">La usarás para entrar en Lynen a partir de ahora.</p>
+    <form id="form" novalidate style="margin-top:24px">
+      <div>
+        <label for="pw" data-i18n="new">Contraseña nueva</label>
+        <div class="field">
+          <input id="pw" type="password" autocomplete="new-password" required aria-describedby="rules">
+          <button class="show" type="button" data-for="pw" data-i18n="show">Ver</button>
+        </div>
+      </div>
+      <ul class="rules" id="rules">
+        <li data-rule="len" data-i18n="r_len">Al menos 8 caracteres</li>
+        <li data-rule="up" data-i18n="r_up">Una mayúscula</li>
+        <li data-rule="low" data-i18n="r_low">Una minúscula</li>
+        <li data-rule="num" data-i18n="r_num">Un número</li>
+      </ul>
+      <div>
+        <label for="pw2" data-i18n="repeat">Repítela</label>
+        <div class="field">
+          <input id="pw2" type="password" autocomplete="new-password" required>
+          <button class="show" type="button" data-for="pw2" data-i18n="show">Ver</button>
+        </div>
+        <p class="error" id="err" role="alert" hidden></p>
+      </div>
+      <button class="btn" id="submit" type="submit"><span data-i18n="save">Guardar contraseña</span></button>
+    </form>
+  </section>
+
+  <section id="done-view" class="done" hidden aria-live="polite">
+    <div class="check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 15.5l5 5L22.5 10" stroke="#DFBFA0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1 data-i18n="done_title">Contraseña cambiada</h1>
+    <p data-i18n="done_body">Vuelve a Lynen y entra con tu correo y la contraseña nueva.</p>
+    <a class="btn" href="/download/" data-i18n="get_app">Abrir Lynen</a>
+  </section>
+
+  <section id="bad-view" class="done" hidden aria-live="polite">
+    <h1 data-i18n="bad_title">Este enlace ya no vale</h1>
+    <div class="notice"><b data-i18n="bad_why">Caduca a los 15 minutos y solo sirve una vez.</b><span data-i18n="bad_how">Pide uno nuevo desde la app: Entrar › ¿Has olvidado la contraseña?</span></div>
+    <a class="btn" href="/download/" data-i18n="get_app">Abrir Lynen</a>
+  </section>
+</main>
+<footer><span data-i18n="help">¿Problemas?</span> <a href="mailto:info@lynenapp.com">info@lynenapp.com</a></footer>
+
+<script>
+(function () {
+  var FN = 'https://limxymhcrgxlvmyrchmt.supabase.co/functions/v1/confirm-password-reset';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxpbXh5bWhjcmd4bHZteXJjaG10Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MTQ1MTQsImV4cCI6MjA5NDA5MDUxNH0.zxPa3NKFbu3zI0RTd_slMz3oAXTporXf9YlZ24hPvAA';
+  var EN = {
+    title: 'Choose a new password', sub: "You'll use it to sign in to Lynen from now on.", new: 'New password', show: 'Show', hide: 'Hide',
+    r_len: 'At least 8 characters', r_up: 'One uppercase letter', r_low: 'One lowercase letter', r_num: 'One number',
+    repeat: 'Repeat it', save: 'Save password', saving: 'Saving…', done_title: 'Password changed',
+    done_body: 'Go back to Lynen and sign in with your email and the new password.', get_app: 'Open Lynen',
+    bad_title: 'This link no longer works', bad_why: 'It expires after 15 minutes and works only once.',
+    bad_how: 'Ask for a new one in the app: Sign in › Forgot your password?', help: 'Trouble?',
+    e_rules: 'The password needs everything on the list.', e_match: "The two passwords don't match.",
+    e_net: "Couldn't save it. Check your connection and try again."
+  };
+  var ES = {
+    hide: 'Ocultar', saving: 'Guardando…', e_rules: 'A la contraseña le falta algo de la lista.',
+    e_match: 'Las dos contraseñas no coinciden.', e_net: 'No se ha podido guardar. Revisa la conexión y vuelve a probar.'
+  };
+  var q = new URLSearchParams(location.search);
+  var en = (q.get('lang') || navigator.language || 'es').toLowerCase().indexOf('en') === 0;
+  function tr(k) { return en ? EN[k] : (ES[k] || null); }
+  if (en) {
+    document.documentElement.lang = 'en';
+    document.title = 'New password · Lynen';
+    document.querySelectorAll('[data-i18n]').forEach(function (n) { var v = EN[n.getAttribute('data-i18n')]; if (v) n.textContent = v; });
+  }
+
+  var token = q.get('token');
+  var $ = function (id) { return document.getElementById(id); };
+  function view(name) { ['form', 'done', 'bad'].forEach(function (v) { $(v + '-view').hidden = v !== name; }); }
+  if (!token) { view('bad'); return; }
+
+  var pw = $('pw'), pw2 = $('pw2'), err = $('err'), btn = $('submit');
+  var RULES = { len: function (v) { return v.length >= 8; }, up: function (v) { return /[A-Z]/.test(v); }, low: function (v) { return /[a-z]/.test(v); }, num: function (v) { return /[0-9]/.test(v); } };
+  function check() {
+    var all = true;
+    document.querySelectorAll('[data-rule]').forEach(function (li) { var ok = RULES[li.getAttribute('data-rule')](pw.value); li.classList.toggle('ok', ok); all = all && ok; });
+    return all;
+  }
+  pw.addEventListener('input', check);
+  document.querySelectorAll('.show').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var input = $(b.getAttribute('data-for')); var hidden = input.type === 'password';
+      input.type = hidden ? 'text' : 'password';
+      b.textContent = hidden ? (tr('hide') || 'Ocultar') : (en ? EN.show : 'Ver');
+    });
+  });
+
+  function fail(msg, field) {
+    err.textContent = msg; err.hidden = false;
+    pw.setAttribute('aria-invalid', field === 'pw'); pw2.setAttribute('aria-invalid', field === 'pw2');
+  }
+  function busy(on) {
+    btn.disabled = on;
+    btn.innerHTML = on ? '<span class="spin" aria-hidden="true"></span><span>' + (tr('saving') || 'Guardando…') + '</span>' : '<span>' + (en ? EN.save : 'Guardar contraseña') + '</span>';
+  }
+
+  // Errors only after pressing the button, never while typing.
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    if (!check()) { fail(tr('e_rules'), 'pw'); return; }
+    if (pw.value !== pw2.value) { fail(tr('e_match'), 'pw2'); return; }
+    busy(true);
+    fetch(FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({ token: token, newPassword: pw.value })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, body: b }; }); })
+      .then(function (res) {
+        if (res.ok) { history.replaceState(null, '', location.pathname); view('done'); return; }
+        if (res.body && res.body.error === 'invalid_or_expired') { view('bad'); return; }
+        busy(false); fail(tr('e_net'));
+      })
+      .catch(function () { busy(false); fail(tr('e_net')); });
+  });
+})();
+</script>
+</body>
+</html>
