@@ -1,1501 +1,259 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lynen: AI Outfit Generator for Men | Free iOS App</title>
-
-  <meta name="description" content="Lynen is the AI outfit generator and personal stylist for men. Generate complete outfits, rate your look, and nail every occasion — free on iOS and Android." />
-  <meta name="keywords" content="AI outfit generator for men, men's style assistant, personal stylist app, men's fashion app, outfit planner, how to dress better, men's style guide, smart casual outfits, wedding outfit ideas, estilismo masculino, generador de outfits hombre, app de moda para hombres, asesor de imagen masculino, outfits hombre semana" />
-  <link rel="canonical" href="https://www.lynenapp.com" />
-  <link rel="alternate" hreflang="en" href="https://www.lynenapp.com?lang=en" />
-  <link rel="alternate" hreflang="es" href="https://www.lynenapp.com?lang=es" />
-  <link rel="alternate" hreflang="x-default" href="https://www.lynenapp.com" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.lynenapp.com" />
-  <meta property="og:title" content="Lynen – Men's AI Outfit Generator & Personal Stylist" />
-  <meta property="og:description" content="Your AI stylist in your pocket, built for men. Generate complete outfits, rate your look and plan any occasion — from work to weddings. Free on iOS & Android." />
-  <meta property="og:image" content="https://www.lynenapp.com/hero-picture.png" />
-  <meta property="og:site_name" content="Lynen" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lynen – Men's AI Stylist & Outfit Generator" />
-  <meta name="twitter:description" content="Your AI stylist in your pocket, built for men. Free on iOS & Android." />
-  <meta name="twitter:image" content="https://www.lynenapp.com/hero-picture.png" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": "Lynen",
-    "description": "AI-powered outfit generator and personal stylist for men. Generate complete looks, rate your style, plan your wardrobe for the week.",
-    "operatingSystem": "iOS, Android",
-    "applicationCategory": "LifestyleApplication",
-    "url": "https://www.lynenapp.com",
-    "downloadUrl": "https://apps.apple.com/es/app/lynen/id6756376550",
-    "offers": [
-      {"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free plan"},
-      {"@type":"Offer","price":"4.99","priceCurrency":"EUR","description":"Lynen Studio"}
-    ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Lynen?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Lynen is an AI-powered outfit generator and personal styling app for iOS and Android. It creates complete outfit recommendations for any occasion, rates your current looks, helps you plan your wardrobe for the week, and develops your personal style over time."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is it free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. You can use Lynen as a guest with no sign-up (50 credits/month) or create a free account (150 credits/month). The Lynen Studio plan at €4.99/month unlocks 500 credits and all features."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do credits work?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Credits are used by AI features. Generating a complete outfit costs 8 credits. Rating an outfit costs 4 credits. Credits refresh automatically every month based on your plan."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Lynen available on iOS and Android?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Lynen is available on the App Store (iOS) and Google Play (Android). Download it for free — no sign-up required to start generating outfits."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Lynen use my photos?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Photos you upload for \"Rate my outfit\" or \"Match a vibe\" are processed only to deliver your AI styling feedback. Your data is handled securely and never shared without consent."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Lynen for men or women?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Lynen is built and tuned for men's style — our outfit recommendations and ratings work best for men's wardrobes. Anyone is welcome to use it, but if you're a woman, just know that suggestions will be calibrated for men's dress codes."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <link rel="icon" type="image/png" href="lynen-logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
-          onerror="window.__gsapFailed=true"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"
-          onerror="window.__gsapFailed=true"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            lynBg:     '#f7f4f0',
-            lynDark:   '#0a0a0a',
-            lynAccent: '#c05826',
-            lynText:   '#4a4a4a',
-          },
-          fontFamily: {
-            sans:  ['Poppins', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    html { scroll-behavior: smooth; }
-    section[id], div[id] { scroll-margin-top: 80px; }
-
-    body {
-      font-family: 'Poppins', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      background: #fff;
-      color: #0a0a0a;
-    }
-
-    /* Bilingual */
-    [data-lang="en"] [data-lang-text="es"],
-    [data-lang="es"] [data-lang-text="en"] { display: none; }
-
-    /* ── Navbar ── */
-    #navbar { transition: background 0.4s ease, box-shadow 0.4s ease; }
-    #navbar.scrolled {
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
-    }
-    #navbar.scrolled .nav-link  { color: #4a4a4a; }
-    #navbar.scrolled .nav-link:hover { color: #0a0a0a; }
-    #navbar.scrolled .nav-logo  { filter: none !important; opacity: 1 !important; mix-blend-mode: normal !important; }
-    #navbar.scrolled .nav-cta   { background: #0a0a0a !important; color: #fff !important; }
-    #navbar.scrolled .nav-cta:hover { background: #2a2a2a !important; }
-    #navbar.scrolled .nav-lang  { color: #999 !important; }
-    #navbar.scrolled .nav-lang:hover { color: #0a0a0a !important; }
-    #navbar.scrolled .hb-line   { background: #0a0a0a !important; }
-    #navbar.scrolled #mobile-menu { background: rgba(255,255,255,0.98) !important; }
-    #navbar.scrolled #mobile-menu a { color: #4a4a4a !important; }
-    #navbar.scrolled #mobile-menu .btn-download-m { color: #0a0a0a !important; }
-
-    /* Mobile menu always has a readable background */
-    #mobile-menu { background: rgba(8,8,8,0.96); }
-
-    /* ── Phone frame ── */
-    .phone-frame {
-      background: #1c1c1e;
-      border-radius: 3.2rem;
-      padding: 9px;
-      box-shadow: 0 32px 64px rgba(0,0,0,0.32), inset 0 0 0 1px rgba(255,255,255,0.07), 0 0 0 1px rgba(0,0,0,0.16);
-      display: inline-block;
-      width: 100%;
-    }
-    .phone-screen  { background: #fff; border-radius: 2.6rem; overflow: hidden; }
-    .phone-notch   { height: 26px; display: flex; align-items: center; justify-content: center; background: #fff; }
-    .phone-island  { width: 80px; height: 18px; background: #1c1c1e; border-radius: 999px; }
-    .phone-bar     { height: 22px; display: flex; align-items: center; justify-content: center; background: #fff; }
-    .phone-ind     { width: 96px; height: 4px; background: #1c1c1e; border-radius: 999px; opacity: 0.13; }
-
-    /* Fixed aspect-ratio image fill inside phone */
-    .phone-img { display: block; aspect-ratio: 9/19; width: 100%; object-fit: cover; object-position: top center; }
-
-    /* 3D tilt wrappers */
-    .tilt-l {
-      transform: perspective(1000px) rotateY(8deg) rotateX(2deg) rotateZ(-1.5deg);
-      transition: transform 0.5s ease;
-    }
-    .tilt-r {
-      transform: perspective(1000px) rotateY(-8deg) rotateX(2deg) rotateZ(1.5deg);
-      transition: transform 0.5s ease;
-    }
-    .tilt-l:hover { transform: perspective(1000px) rotateY(2deg) rotateX(0deg) rotateZ(0deg) scale(1.02); }
-    .tilt-r:hover { transform: perspective(1000px) rotateY(-2deg) rotateX(0deg) rotateZ(0deg) scale(1.02); }
-
-    /* ── Hero ambient glow + pattern ── */
-    .hero-glow {
-      background:
-        radial-gradient(ellipse 70% 55% at 78% 42%, rgba(192,88,38,0.22), transparent 62%),
-        radial-gradient(ellipse 55% 65% at 12% 88%, rgba(192,88,38,0.08), transparent 55%);
-    }
-    .hero-hex {
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 28 49'><g fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1'><path d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5z'/><path d='M3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/></g></svg>");
-      background-size: 56px 98px;
-      mask-image: radial-gradient(ellipse 75% 75% at 68% 45%, black 20%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 68% 45%, black 20%, transparent 78%);
-    }
-    .hero-vignette {
-      background:
-        linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.35) 45%, transparent 70%),
-        linear-gradient(to top, rgba(10,10,10,0.55), transparent 40%);
-    }
-
-    /* ── Marquee ── */
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .marquee-inner { animation: marquee 28s linear infinite; white-space: nowrap; display: flex; }
-
-    /* ── Scroll reveal ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-    .reveal.in-view { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: 0.12s; }
-    .reveal-d2 { transition-delay: 0.24s; }
-    .reveal-d3 { transition-delay: 0.36s; }
-
-    /* ── Scroll bounce ── */
-    @keyframes sb {
-      0%,100% { transform: translateX(-50%) translateY(0); opacity:.4; }
-      50%      { transform: translateX(-50%) translateY(8px); opacity:.9; }
-    }
-    .scroll-bounce { animation: sb 2.2s ease-in-out infinite; }
-
-    /* ── FAQ ── */
-    details summary { cursor: pointer; list-style: none; }
-    details summary::-webkit-details-marker { display: none; }
-    details[open] .faq-plus { transform: rotate(45deg); }
-    .faq-plus { transition: transform 0.28s ease; display: inline-block; }
-
-    /* ── Mobile menu ── */
-    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    #mobile-menu.open { max-height: 520px; }
-
-    /* ── Accent line ── */
-    .accent-line { display: block; width: 36px; height: 2px; background: #c05826; margin-bottom: 1.5rem; }
-
-    /* ── Feature card hover ── */
-    .feat-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
-
-    /* ── Float loop for hero phones ── */
-    @keyframes float-loop {
-      0%, 100% { transform: translateY(0px); }
-      50%       { transform: translateY(-10px); }
-    }
-    .floating { animation: float-loop 10s ease-in-out infinite; }
-    .floating.delay-float { animation-delay: 1.4s; }
-
-    /* Hero phone parallax via CSS custom property */
-    #hero-phones-container {
-      transform: translateY(var(--phone-parallax, 0px));
-    }
-
-    /* Suppress CSS transitions on GSAP-owned elements */
-    [data-gsap] { transition: none !important; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .floating, .floating.delay-float { animation: none; }
-    }
-
-    /* ── Store buttons ── */
-    .btn-store {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 14px 24px;
-      border-radius: 16px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-store:hover  { transform: scale(1.03); }
-    .btn-store:active { transform: scale(0.97); }
-    .btn-store-light  { background: #fff; color: #0a0a0a; }
-    .btn-store-light:hover { background: #f2f2f2; }
-    .btn-store-dark   { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px); }
-    .btn-store-dark:hover  { background: rgba(255,255,255,0.18); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lynen: tu estilista con IA. Valora tu look y vístete mejor</title>
+<meta name="description" content="Lynen pone nota a tu look, te propone uno para cada ocasión y combina la prenda que ya tienes. Desde 2,99 € al mes en iOS y Android.">
+<link rel="canonical" href="https://www.lynenapp.com">
+<link rel="alternate" hreflang="es" href="https://www.lynenapp.com?lang=es">
+<link rel="alternate" hreflang="en" href="https://www.lynenapp.com?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.lynenapp.com">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.lynenapp.com">
+<meta property="og:site_name" content="Lynen">
+<meta property="og:title" content="Lynen: sal de casa sabiendo que vas bien">
+<meta property="og:description" content="Tu estilista con IA: nota para tu look, un look para cada ocasión y looks a partir de tu ropa.">
+<meta property="og:image" content="https://www.lynenapp.com/og-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lynen: sal de casa sabiendo que vas bien">
+<meta name="twitter:description" content="Tu estilista con IA: nota para tu look, un look para cada ocasión y looks a partir de tu ropa.">
+<meta name="twitter:image" content="https://www.lynenapp.com/og-v4.png">
+<meta name="apple-itunes-app" content="app-id=6756376550">
+<meta name="theme-color" content="#FDD77A">
+<link rel="icon" type="image/png" href="favicon-v4.png">
+<link rel="apple-touch-icon" href="lynen-icon-v4.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lynen","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","url":"https://www.lynenapp.com","description":"Estilista con IA: valora tu look, te propone un look para cada ocasión y combina la prenda que ya tienes.","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"2.99","highPrice":"7.99","offerCount":"3"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Lynen es de pago?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hay tres planes desde 2,99 € al mes. Con el plan anual la primera semana es gratis y pagas un 33 % menos."}},
+{"@type":"Question","name":"¿Puedo cancelar cuando quiera?","acceptedAnswer":{"@type":"Answer","text":"Sí. La suscripción se gestiona y se cancela desde tu cuenta de App Store o Google Play."}},
+{"@type":"Question","name":"¿Qué pasa con mis fotos?","acceptedAnswer":{"@type":"Answer","text":"Tus fotos son privadas. Se usan para valorar tu look y detectar tus prendas, y puedes borrar tu cuenta y todo su contenido desde la app."}},
+{"@type":"Question","name":"¿Funciona en iPhone y Android?","acceptedAnswer":{"@type":"Answer","text":"Sí, Lynen está en App Store y en Google Play."}}
+]}
+</script>
+<style>
+:root{--bg:#FDD77A;--ink:#421E0E;--accent:#0F41B5;--on-accent:#FFF6DC;--card:#FFE7A6;--card-hi:#FFF3D1;--line:#E2B755;--sub:#6F4A30;--sub-ink:#E9CF9A;--ink2:#57301C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--ink)}
+h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+h1{font-size:clamp(2.7rem,6.2vw,4.6rem)}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-size:1.6rem}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sub{color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:14px;border:2px solid var(--ink);font-weight:500;font-size:1.05rem;text-decoration:none;color:var(--ink);background:transparent;transition:transform .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.tag{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:2px 8px;font-size:.85rem;font-weight:500;vertical-align:middle}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+header nav a{text-decoration:none}
+.lang{background:none;border:1.5px solid var(--ink);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;font:500 .9rem 'Outfit',sans-serif;color:var(--ink);cursor:pointer}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:40px;padding-bottom:72px}
+.hero .copy{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero .lead{font-size:1.25rem;max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.phone{flex:1 1 280px;display:flex;justify-content:center}
+.phone .screen{width:270px;border-radius:38px;border:9px solid var(--ink);background:var(--card-hi);padding:26px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.phone .score{font-family:'Gloock',serif;font-size:5.4rem;line-height:1}
+.phone .box{border-radius:14px;padding:12px;font-size:.9rem;line-height:1.4}
+.dark-band{background:var(--ink);color:var(--bg)}
+.dark-band .sub{color:var(--sub-ink)}
+section{padding:72px 0}
+.grid{display:flex;flex-wrap:wrap;gap:20px}
+.grid>*{flex:1 1 260px}
+.feat{background:var(--ink2);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.toggle{display:inline-flex;background:#F2C55E;border-radius:14px;padding:4px;gap:4px}
+.toggle button{min-height:46px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 1rem 'Outfit',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.plan{background:var(--card);border:2px solid var(--card);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.plan.best{background:var(--card-hi);border-color:var(--accent)}
+.plan .price{font-size:2.1rem;font-weight:500}
+.plan .price small{font-size:1rem;font-weight:400;color:var(--sub)}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;color:var(--sub)}
+.plan .year{font-size:.95rem;color:var(--sub);min-height:1.5em}
+.quote{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.quote p:first-child{font-family:'Gloock',serif;font-size:1.45rem;line-height:1.2}
+details{border-top:1px solid var(--line);padding:6px 0}
+details summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:500;font-size:1.1rem}
+details p{padding:0 0 16px;color:var(--sub);max-width:46rem}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px;font-size:.95rem;color:var(--sub)}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
-
 <body>
-
-<!-- ═══════════════════════════════════════════
-     NAVBAR
-════════════════════════════════════════════ -->
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="flex items-center justify-between h-18 sm:h-20" style="height:72px;">
-
-      <a href="/" class="flex-shrink-0">
-        <img src="lynen-logo.png" alt="Lynen – AI Outfit Generator" class="nav-logo h-24 w-auto" style="filter:invert(1) saturate(0) brightness(1.3);opacity:0.95;" />
-      </a>
-
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#features" class="nav-link text-sm font-medium text-white/75 hover:text-white transition-colors">
-          <span data-lang-text="en">Features</span><span data-lang-text="es">Funciones</span>
-        </a>
-        <a href="#how" class="nav-link text-sm font-medium text-white/75 hover:text-white transition-colors">
-          <span data-lang-text="en">How it works</span><span data-lang-text="es">Cómo funciona</span>
-        </a>
-        <a href="/outfit-de-la-semana/" class="nav-link text-sm font-medium text-white/75 hover:text-white transition-colors">
-          <span data-lang-text="en">Weekly outfit</span><span data-lang-text="es">Outfit de la semana</span>
-        </a>
-        <a href="#pricing" class="nav-link text-sm font-medium text-white/75 hover:text-white transition-colors">
-          <span data-lang-text="en">Pricing</span><span data-lang-text="es">Precios</span>
-        </a>
-      </div>
-
-      <div class="hidden md:flex items-center gap-4">
-        <button id="lang-toggle" class="nav-lang text-xs font-semibold tracking-widest text-white/60 hover:text-white transition-colors uppercase" aria-label="Switch language between English and Spanish">
-          <span data-lang-text="en">ES</span><span data-lang-text="es">EN</span>
-        </button>
-        <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener"
-           class="nav-cta bg-white text-lynDark text-sm font-semibold px-5 py-2.5 rounded-full transition-all hover:scale-105">
-          <span data-lang-text="en">Download free</span><span data-lang-text="es">Descargar gratis</span>
-        </a>
-      </div>
-
-      <div class="md:hidden flex items-center gap-3">
-        <button id="lang-toggle-m" class="nav-lang text-xs font-semibold tracking-widest text-white/60 uppercase" aria-label="Switch language between English and Spanish">
-          <span data-lang-text="en">ES</span><span data-lang-text="es">EN</span>
-        </button>
-        <button id="mobile-btn" class="flex flex-col gap-[5px] p-2 -mr-1" aria-label="Menu">
-          <span id="hb1" class="hb-line block w-5 h-[1.5px] bg-white transition-all duration-300 origin-center"></span>
-          <span id="hb2" class="hb-line block w-5 h-[1.5px] bg-white transition-all duration-300"></span>
-          <span id="hb3" class="hb-line block w-4 h-[1.5px] bg-white transition-all duration-300 origin-center"></span>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu">
-      <div class="pb-6 pt-4 border-t border-white/10 flex flex-col gap-4 px-1">
-        <a href="#features" data-mob-link class="text-sm font-medium text-white/85 py-1">
-          <span data-lang-text="en">Features</span><span data-lang-text="es">Funciones</span>
-        </a>
-        <a href="#how" data-mob-link class="text-sm font-medium text-white/85 py-1">
-          <span data-lang-text="en">How it works</span><span data-lang-text="es">Cómo funciona</span>
-        </a>
-        <a href="/outfit-de-la-semana/" data-mob-link class="text-sm font-medium text-white/85 py-1">
-          <span data-lang-text="en">Weekly outfit</span><span data-lang-text="es">Outfit de la semana</span>
-        </a>
-        <a href="#pricing" data-mob-link class="text-sm font-medium text-white/85 py-1">
-          <span data-lang-text="en">Pricing</span><span data-lang-text="es">Precios</span>
-        </a>
-        <a href="#faq" data-mob-link class="text-sm font-medium text-white/85 py-1">FAQ</a>
-        <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener"
-           class="btn-download-m bg-white text-lynDark text-sm font-semibold py-3.5 rounded-full text-center mt-2 block">
-          <span data-lang-text="en">Download free</span><span data-lang-text="es">Descargar gratis</span>
-        </a>
-      </div>
-    </div>
+<header>
+  <div class="wrap">
+    <a href="/" aria-label="Lynen"><img src="lynen-logo-v4.png" alt="Lynen" width="122" height="48"></a>
+    <nav aria-label="Principal">
+      <a href="#como" data-en="How it works">Cómo funciona</a>
+      <a href="#planes" data-en="Plans">Planes</a>
+      <button class="lang" id="lang" type="button" aria-label="Change language">EN</button>
+      <a class="btn dark" href="#descargar" data-en="Download">Descargar</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-
-<!-- ═══════════════════════════════════════════
-     HERO
-════════════════════════════════════════════ -->
-<section class="relative min-h-screen flex items-center bg-lynDark overflow-hidden">
-
-  <div class="hero-hex absolute inset-0 pointer-events-none"></div>
-  <div class="hero-glow absolute inset-0 pointer-events-none"></div>
-  <div class="hero-vignette absolute inset-0 pointer-events-none"></div>
-
-  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 pt-24 sm:pt-28 pb-16 sm:pb-20 w-full">
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-
-      <!-- Copy -->
-      <div>
-        <div class="inline-flex items-center gap-2 mb-6 sm:mb-8" id="hero-badge">
-          <span class="w-1.5 h-1.5 rounded-full bg-lynAccent"></span>
-          <span class="text-xs font-semibold tracking-[0.2em] text-white/65 uppercase">
-            <span data-lang-text="en">Men's AI Stylist</span>
-            <span data-lang-text="es">Estilismo masculino con IA</span>
-          </span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[3.9rem] font-bold text-white leading-[1.02] tracking-tight mb-5 sm:mb-6" id="hero-h1">
-          <span data-lang-text="en">Stop guessing<br/>what to wear.<br/><em class="font-serif font-normal italic text-lynAccent">Every morning.</em></span>
-          <span data-lang-text="es">Deja de dudar<br/>qué ponerte.<br/><em class="font-serif font-normal italic text-lynAccent">Cada mañana.</em></span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-white/85 max-w-md leading-relaxed mb-8 sm:mb-10" id="hero-sub">
-          <span data-lang-text="en">Describe the occasion. Get a complete, color-matched look in seconds. Work, weddings, dates, events — no fashion expertise required. Free on iOS & Android.</span>
-          <span data-lang-text="es">Describe la ocasión. Obtén un look completo y coordinado en segundos. Trabajo, bodas, citas, eventos — sin conocimientos de moda. Gratis en iOS y Android.</span>
-        </p>
-
-        <!-- Store CTAs -->
-        <div class="flex flex-wrap items-center gap-3 mb-10 sm:mb-12" id="hero-ctas">
-          <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener" class="btn-store btn-store-light">
-            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
-            App Store
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=com.lynen.app&pcampaignid=web_share" target="_blank" rel="noopener"
-             class="transition-all hover:scale-[1.03] active:scale-[0.97]">
-            <img src="google-store.png" alt="Get it on Google Play" class="h-[50px] w-auto" />
-          </a>
-        </div>
-
-        <!-- Stats -->
-        <div class="flex items-center gap-5 sm:gap-8 flex-wrap" id="hero-stats">
-          <div class="hero-stat-item">
-            <div class="text-lg sm:text-xl font-bold text-white">Free</div>
-            <div class="text-xs text-white/70 mt-0.5">
-              <span data-lang-text="en">to start</span><span data-lang-text="es">para empezar</span>
-            </div>
-          </div>
-          <div class="w-px h-7 bg-white/15 hero-stat-item"></div>
-          <div class="hero-stat-item">
-            <div class="text-lg sm:text-xl font-bold text-white">iOS & Android</div>
-            <div class="text-xs text-white/70 mt-0.5">
-              <span data-lang-text="en">available now</span><span data-lang-text="es">disponible ahora</span>
-            </div>
-          </div>
-          <div class="w-px h-7 bg-white/15 hero-stat-item"></div>
-          <div class="hero-stat-item">
-            <div class="text-lg sm:text-xl font-bold text-white">★★★★★</div>
-            <div class="text-xs text-white/70 mt-0.5">
-              <span data-lang-text="en">App Store</span><span data-lang-text="es">App Store</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Phone mockup — mobile only, below stats -->
-        <div class="mt-10 flex justify-center md:hidden">
-          <div class="phone-frame" style="max-width:210px;width:100%;">
-            <div class="phone-screen">
-              <div class="phone-notch"><div class="phone-island"></div></div>
-              <img src="home-page.png" alt="Lynen AI outfit generator app" class="phone-img" width="1080" height="2280" loading="lazy" />
-              <div class="phone-bar"><div class="phone-ind"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phone mockups — visible on md+ -->
-      <div class="hidden md:flex justify-center items-end">
-        <div class="relative" style="width:380px;height:660px;" id="hero-phones-container">
-          <div id="hero-phone-l" style="position:absolute;left:0;top:0;max-width:300px;width:100%;">
-            <div class="phone-frame tilt-l" style="width:100%;">
-              <div class="phone-screen">
-                <div class="phone-notch"><div class="phone-island"></div></div>
-                <img src="home-page.png" alt="Lynen AI outfit generator app" class="phone-img" width="1080" height="2280" fetchpriority="high" loading="eager" onerror="this.closest('.phone-frame').remove()" />
-                <div class="phone-bar"><div class="phone-ind"></div></div>
-              </div>
-            </div>
-          </div>
-          <div id="hero-phone-r" style="position:absolute;right:0;bottom:24px;max-width:228px;width:100%;opacity:0.85;">
-            <div class="phone-frame tilt-r" style="width:100%;">
-              <div class="phone-screen">
-                <div class="phone-notch"><div class="phone-island"></div></div>
-                <img src="feature2-refined-casual.png" alt="Lynen outfit result" class="phone-img" width="1080" height="2280" loading="lazy" onerror="this.closest('.phone-frame').remove()" />
-                <div class="phone-bar"><div class="phone-ind"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+<main>
+<div class="wrap hero">
+  <div class="copy">
+    <h1 data-en="Leave home knowing you look right.">Sal de casa sabiendo que vas bien.</h1>
+    <p class="lead sub" data-en="Lynen scores your outfit, suggests one for every occasion and builds looks around the clothes you already own. In seconds, no fashion knowledge needed.">Lynen pone nota a tu look, te propone uno para cada ocasión y combina la prenda que ya tienes. En segundos y sin saber de moda.</p>
+    <div class="cta" id="descargar">
+      <a class="btn primary" href="https://apps.apple.com/es/app/lynen/id6756376550" data-en="Download on the App Store">Descargar en App Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.lynen.app" data-en="Get it on Google Play">Descargar en Google Play</a>
     </div>
+    <p class="sub" style="font-size:.95rem" data-en="From €2.99 a month. With the annual plan, the first week is free.">Desde 2,99 € al mes. Con el plan anual, la primera semana es gratis.</p>
   </div>
-
-  <div class="scroll-bounce absolute bottom-7 left-1/2 pointer-events-none">
-    <svg class="w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
-    </svg>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     MARQUEE
-════════════════════════════════════════════ -->
-<div class="overflow-hidden bg-lynAccent py-3.5">
-  <div class="marquee-inner">
-    <span class="inline-flex items-center gap-10 px-5 text-white text-xs font-semibold tracking-[0.18em] uppercase">
-      <span>AI Outfit Generator</span><span class="opacity-50">·</span>
-      <span>Rate Your Look</span><span class="opacity-50">·</span>
-      <span>Wedding Ready</span><span class="opacity-50">·</span>
-      <span>Office to Drinks</span><span class="opacity-50">·</span>
-      <span>Plan Your Week</span><span class="opacity-50">·</span>
-      <span>Digital Wardrobe</span><span class="opacity-50">·</span>
-      <span>Smart Casual Done Right</span><span class="opacity-50">·</span>
-    </span>
-    <span class="inline-flex items-center gap-10 px-5 text-white text-xs font-semibold tracking-[0.18em] uppercase" aria-hidden="true">
-      <span>AI Outfit Generator</span><span class="opacity-50">·</span>
-      <span>Rate Your Look</span><span class="opacity-50">·</span>
-      <span>Wedding Ready</span><span class="opacity-50">·</span>
-      <span>Office to Drinks</span><span class="opacity-50">·</span>
-      <span>Plan Your Week</span><span class="opacity-50">·</span>
-      <span>Digital Wardrobe</span><span class="opacity-50">·</span>
-      <span>Smart Casual Done Right</span><span class="opacity-50">·</span>
-    </span>
-  </div>
-</div>
-
-
-<!-- ═══════════════════════════════════════════
-     FEATURES
-════════════════════════════════════════════ -->
-<section id="features">
-
-  <!-- 01 Generate -->
-  <div class="bg-white py-20 sm:py-24 lg:py-32" id="feat-01">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="flex justify-center reveal">
-          <div id="feat01-phone" data-gsap style="display:contents;">
-            <div class="tilt-l phone-frame" style="max-width:270px;">
-              <div class="phone-screen">
-                <div class="phone-notch"><div class="phone-island"></div></div>
-                <img src="find-your-vibe-initial.png" alt="AI outfit generation" class="phone-img" loading="lazy" width="1080" height="2280" />
-                <div class="phone-bar"><div class="phone-ind"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="reveal reveal-d1" id="feat01-text">
-          <span class="accent-line"></span>
-          <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-3">01</p>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark leading-[1.1] mb-5">
-            <span data-lang-text="en">Describe your day.<br/>Get a full outfit<br/>in seconds.</span>
-            <span data-lang-text="es">Describe tu día.<br/>Obtén un outfit completo<br/>en segundos.</span>
-          </h2>
-          <p class="text-lynText leading-relaxed mb-7 text-sm sm:text-base">
-            <span data-lang-text="en">Describe the occasion, weather and your style — Lynen's AI outfit generator creates a color-matched, complete look with sketches in seconds. No fashion expertise needed.</span>
-            <span data-lang-text="es">Describe la ocasión, el clima y tu estilo — el generador de outfits de Lynen crea un look completo y coordinado con bocetos en segundos. Sin conocimientos de moda necesarios.</span>
-          </p>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">Works for any occasion — casual Friday to black tie</span>
-              <span data-lang-text="es">Funciona para cualquier ocasión — de casual a esmoquin</span>
-            </li>
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">AI picks clothes, colors, and accessories — you just approve</span>
-              <span data-lang-text="es">La IA elige ropa, colores y accesorios — tú solo apruebas</span>
-            </li>
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">Refine as many times as you like — no extra charge</span>
-              <span data-lang-text="es">Refina las veces que quieras — sin coste adicional</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 02 Rate -->
-  <div class="bg-lynBg py-20 sm:py-24 lg:py-32" id="feat-02">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="reveal order-2 lg:order-1" id="feat02-text">
-          <span class="accent-line"></span>
-          <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-3">02</p>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark leading-[1.1] mb-5">
-            <span data-lang-text="en">Rate your outfit.<br/>Improve your style.</span>
-            <span data-lang-text="es">Valora tu outfit.<br/>Mejora tu estilo.</span>
-          </h2>
-          <p class="text-lynText leading-relaxed mb-7 text-sm sm:text-base">
-            <span data-lang-text="en">Take a photo and get honest AI feedback on your look. Discover what works, what doesn't, and how to level up — one outfit at a time.</span>
-            <span data-lang-text="es">Haz una foto y recibe feedback honesto de la IA. Descubre qué funciona, qué no, y cómo mejorar — un outfit a la vez.</span>
-          </p>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">Scoring on fit, color harmony and overall style</span>
-              <span data-lang-text="es">Puntuación sobre ajuste, armonía de color y estilo</span>
-            </li>
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">Actionable, specific suggestions to improve</span>
-              <span data-lang-text="es">Sugerencias concretas y accionables para mejorar</span>
-            </li>
-          </ul>
-        </div>
-        <div class="flex justify-center reveal reveal-d1 order-1 lg:order-2">
-          <div id="feat02-phone" data-gsap style="display:contents;">
-            <div class="tilt-r phone-frame" style="max-width:270px;">
-              <div class="phone-screen">
-                <div class="phone-notch"><div class="phone-island"></div></div>
-                <img src="feature3-office-rating.png" alt="Rate outfit AI feedback" class="phone-img" loading="lazy" width="1080" height="2280" />
-                <div class="phone-bar"><div class="phone-ind"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 03 Special Events -->
-  <div class="bg-white py-20 sm:py-24 lg:py-32" id="feat-03">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="flex justify-center reveal">
-          <div id="feat03-phone" data-gsap style="display:contents;">
-            <div class="relative w-full" style="max-width:400px;aspect-ratio:20/29;max-height:580px;">
-              <!-- Back phone -->
-              <div class="tilt-l phone-frame absolute left-0 top-0" style="max-width:min(245px,61%);">
-                <div class="phone-screen">
-                  <div class="phone-notch"><div class="phone-island"></div></div>
-                  <img src="special-events-popup.png" alt="Special events popup" class="phone-img" />
-                  <div class="phone-bar"><div class="phone-ind"></div></div>
-                </div>
-              </div>
-              <!-- Front phone — shifted right so back phone breathes -->
-              <div class="tilt-r phone-frame absolute right-0 bottom-0 opacity-90" style="max-width:min(188px,47%);z-index:2;">
-                <div class="phone-screen">
-                  <div class="phone-notch"><div class="phone-island"></div></div>
-                  <img src="special-event-recommendation.png" alt="Special event recommendation" class="phone-img" />
-                  <div class="phone-bar"><div class="phone-ind"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="reveal reveal-d1" id="feat03-text">
-          <span class="accent-line"></span>
-          <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-3">03</p>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark leading-[1.1] mb-5">
-            <span data-lang-text="en">Look the part.<br/>Own every event.</span>
-            <span data-lang-text="es">Viste a la altura.<br/>Brilla en cada evento.</span>
-          </h2>
-          <p class="text-lynText leading-relaxed mb-7 text-sm sm:text-base">
-            <span data-lang-text="en">A wedding, a job interview, Feria de Abril, a rooftop dinner — every event has its own dress code. Lynen reads the room and builds an outfit that fits right in.</span>
-            <span data-lang-text="es">Una boda, una entrevista de trabajo, la Feria de Abril, una cena en la terraza — cada evento tiene su propio código estético. Lynen lee el ambiente y construye un outfit que encaja perfectamente.</span>
-          </p>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">AI-crafted looks for festivals, fairs & cultural events</span>
-              <span data-lang-text="es">Looks personalizados para festivales, ferias y eventos culturales</span>
-            </li>
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">Dress codes decoded — from smart casual to full costume</span>
-              <span data-lang-text="es">Códigos de vestimenta descifrados — de smart casual a vestuario completo</span>
-            </li>
-            <li class="flex items-start gap-3 text-sm text-lynText">
-              <span class="text-lynAccent font-bold mt-0.5 flex-shrink-0">→</span>
-              <span data-lang-text="en">Share your look and inspire others at the same event</span>
-              <span data-lang-text="es">Comparte tu look e inspira a otros en el mismo evento</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 04 Plan your week -->
-  <div class="bg-lynBg py-20 sm:py-24 lg:py-32" id="feat-04">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div class="reveal order-2 lg:order-1" id="feat04-text">
-          <span class="accent-line"></span>
-          <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-3">04</p>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark leading-[1.1] mb-5">
-            <span data-lang-text="en">Plan your week.<br/>Never wonder<br/>what to wear.</span>
-            <span data-lang-text="es">Planifica tu semana.<br/>Nunca más dudes<br/>qué ponerte.</span>
-          </h2>
-          <p class="text-lynText leading-relaxed mb-7 text-sm sm:text-base">
-            <span data-lang-text="en">Build a 5-day outfit plan. Work, gym, dinner, weekend — different coordinated looks for every moment, all ready to go.</span>
-            <span data-lang-text="es">Crea un plan de outfits para 5 días. Trabajo, gym, cena, fin de semana — distintos looks coordinados para cada momento, todos listos.</span>
-          </p>
-        </div>
-        <div class="flex justify-center reveal reveal-d1 order-1 lg:order-2">
-          <div id="feat04-phone" data-gsap style="display:contents;">
-            <div class="tilt-r phone-frame" style="max-width:270px;">
-              <div class="phone-screen">
-                <div class="phone-notch"><div class="phone-island"></div></div>
-                <img src="feature-weekly-planner.png" alt="Weekly outfit planner" class="phone-img" />
-                <div class="phone-bar"><div class="phone-ind"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature grid -->
-  <div class="bg-white py-20 sm:py-24">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6">
-      <div class="text-center mb-12 sm:mb-16 reveal">
-        <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-4">
-          <span data-lang-text="en">And more</span><span data-lang-text="es">Y más</span>
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-bold text-lynDark">
-          <span data-lang-text="en">Everything you need to dress better</span>
-          <span data-lang-text="es">Todo lo que necesitas para vestir mejor</span>
-        </h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="feat-grid">
-
-        <div class="feat-card reveal rounded-3xl overflow-hidden bg-lynBg">
-          <div class="aspect-[4/3] overflow-hidden">
-            <img src="feature-refine-color.png" alt="Refine outfit by color palette" class="w-full h-full object-cover object-top" loading="lazy" width="800" height="600" />
-          </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lynDark mb-2">
-              <span data-lang-text="en">Refine Outfits by Color</span><span data-lang-text="es">Refina Outfits por Color</span>
-            </h3>
-            <p class="text-sm text-lynText leading-relaxed">
-              <span data-lang-text="en">Start with a color palette and get outfits built precisely around it.</span>
-              <span data-lang-text="es">Empieza con una paleta de colores y obtén outfits construidos exactamente alrededor de ella.</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="feat-card reveal reveal-d1 rounded-3xl overflow-hidden bg-lynBg">
-          <div class="aspect-[4/3] overflow-hidden">
-            <img src="feature-match-vibe.png" alt="AI outfit generator matching style inspiration photos" class="w-full h-full object-cover object-top" loading="lazy" width="800" height="600" />
-          </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lynDark mb-2">
-              <span data-lang-text="en">Match Your Style to Inspiration</span><span data-lang-text="es">Empareja tu Estilo con Inspiración</span>
-            </h3>
-            <p class="text-sm text-lynText leading-relaxed">
-              <span data-lang-text="en">Upload inspiration photos and Lynen recreates the aesthetic for your wardrobe.</span>
-              <span data-lang-text="es">Sube fotos de inspiración y Lynen recrea la estética para tu armario.</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="feat-card reveal reveal-d2 rounded-3xl overflow-hidden bg-lynBg">
-          <div class="aspect-[4/3] overflow-hidden">
-            <img src="feature-wardrobe.png" alt="Digital wardrobe management interface generating AI outfits" class="w-full h-full object-cover object-top" loading="lazy" width="800" height="600" />
-          </div>
-          <div class="p-6">
-            <h3 class="font-bold text-lynDark mb-2">
-              <span data-lang-text="en">Digital Wardrobe</span><span data-lang-text="es">Armario Digital</span>
-            </h3>
-            <p class="text-sm text-lynText leading-relaxed">
-              <span data-lang-text="en">Catalog your clothes. Let AI generate outfits from what you actually own.</span>
-              <span data-lang-text="es">Cataloga tu ropa. Deja que la IA genere outfits desde lo que realmente tienes.</span>
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     OUTFIT DE LA SEMANA — TEASER
-     Card del outfit actual renderizada por /outfit-de-la-semana/teaser.js
-     leyendo de data.js. Sin trabajo manual cada lunes: el outfit más
-     reciente (current()) aparece automáticamente.
-════════════════════════════════════════════ -->
-<section class="bg-lynBg py-20 sm:py-24 lg:py-28">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="text-center mb-10 sm:mb-14 reveal">
-      <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-3">
-        <span data-lang-text="en">Weekly outfit</span><span data-lang-text="es">Outfit de la semana</span>
-      </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark leading-[1.1] tracking-tight max-w-2xl mx-auto">
-        <span data-lang-text="en">A new look every Monday. <em class="font-serif italic font-normal">Three ways to wear it.</em></span>
-        <span data-lang-text="es">Un look nuevo cada lunes. <em class="font-serif italic font-normal">Tres formas de llevarlo.</em></span>
-      </h2>
-    </div>
-
-    <div id="weekly-outfit-teaser" class="reveal reveal-d1">
-      <noscript>
-        <p class="text-center text-lynText">
-          <span data-lang-text="en">Visit <a href="/outfit-de-la-semana/" class="underline">Weekly outfit</a> to see this week's look.</span>
-          <span data-lang-text="es">Visita <a href="/outfit-de-la-semana/" class="underline">Outfit de la semana</a> para ver el look actual.</span>
-        </p>
-      </noscript>
-    </div>
-
-    <p class="text-center mt-7 text-sm text-lynText reveal reveal-d2">
-      <a href="/outfit-de-la-semana/" class="hover:text-lynDark transition-colors font-medium">
-        <span data-lang-text="en">Browse all weekly outfits →</span>
-        <span data-lang-text="es">Ver todos los outfits semanales →</span>
-      </a>
-    </p>
-  </div>
-</section>
-
-<script src="/outfit-de-la-semana/data/products.js"></script>
-<script src="/outfit-de-la-semana/data/outfits/jacob-elordi-cardigan-azul.js"></script>
-<script src="/outfit-de-la-semana/data/outfits/pedro-pascal-jersey-azul.js"></script>
-<script src="/outfit-de-la-semana/data/outfits/c-tangana-camisa-rayas.js"></script>
-<script src="/outfit-de-la-semana/data/outfits/rauw-alejandro-polo-marino.js"></script>
-<script src="/outfit-de-la-semana/data.js"></script>
-<script src="/outfit-de-la-semana/teaser.js" defer></script>
-
-
-<!-- ═══════════════════════════════════════════
-     HOW IT WORKS
-════════════════════════════════════════════ -->
-<section id="how" class="bg-lynDark py-20 sm:py-24 lg:py-32">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="text-center mb-16 sm:mb-20 reveal">
-      <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-4">
-        <span data-lang-text="en">Simple as that</span><span data-lang-text="es">Así de simple</span>
-      </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-        <span data-lang-text="en">How it works</span><span data-lang-text="es">Cómo funciona</span>
-      </h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-5 sm:gap-6">
-
-      <div class="reveal relative">
-        <div class="font-serif text-[6rem] font-bold text-white/[0.04] leading-none select-none absolute -top-3 -left-1 pointer-events-none">1</div>
-        <div class="border border-white/12 rounded-3xl p-7 sm:p-8 h-full">
-          <div class="w-10 h-10 rounded-2xl bg-lynAccent/15 flex items-center justify-center mb-5">
-            <span class="text-lynAccent text-sm font-bold">01</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-            <span data-lang-text="en">Describe your occasion</span>
-            <span data-lang-text="es">Describe tu ocasión</span>
-          </h3>
-          <p class="text-white/85 text-sm leading-relaxed">
-            <span data-lang-text="en">Tell Lynen about the event, weather and your preferences — in plain language. No forms, no menus, just a conversation.</span>
-            <span data-lang-text="es">Cuéntale a Lynen sobre el evento, el clima y tus preferencias — en lenguaje natural. Sin formularios, solo una conversación.</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="reveal reveal-d1 relative md:translate-y-6">
-        <div class="font-serif text-[6rem] font-bold text-white/[0.04] leading-none select-none absolute -top-3 -left-1 pointer-events-none">2</div>
-        <div class="border border-white/12 rounded-3xl p-7 sm:p-8 h-full">
-          <div class="w-10 h-10 rounded-2xl bg-lynAccent/15 flex items-center justify-center mb-5">
-            <span class="text-lynAccent text-sm font-bold">02</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-            <span data-lang-text="en">AI builds your look</span>
-            <span data-lang-text="es">La IA construye tu look</span>
-          </h3>
-          <p class="text-white/85 text-sm leading-relaxed">
-            <span data-lang-text="en">Get a complete, color-coordinated outfit with illustrations. Refine it until it's exactly right — no extra charge.</span>
-            <span data-lang-text="es">Obtén un outfit completo y coordinado con ilustraciones. Refínalo hasta que sea perfecto — sin coste adicional.</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="reveal reveal-d2 relative">
-        <div class="font-serif text-[6rem] font-bold text-white/[0.04] leading-none select-none absolute -top-3 -left-1 pointer-events-none">3</div>
-        <div class="border border-white/12 rounded-3xl p-7 sm:p-8 h-full">
-          <div class="w-10 h-10 rounded-2xl bg-lynAccent/15 flex items-center justify-center mb-5">
-            <span class="text-lynAccent text-sm font-bold">03</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-bold text-white mb-3">
-            <span data-lang-text="en">Your style gets sharper every session.</span>
-            <span data-lang-text="es">Tu estilo mejora con cada sesión.</span>
-          </h3>
-          <p class="text-white/85 text-sm leading-relaxed">
-            <span data-lang-text="en">Save looks you love, track your daily streak, and compete with friends. The more you use Lynen, the better it knows your taste.</span>
-            <span data-lang-text="es">Guarda los looks que más te gusten, mantén tu racha diaria y compite con amigos. Cuanto más uses Lynen, mejor conoce tu gusto.</span>
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     TESTIMONIALS — App Store reviews
-════════════════════════════════════════════ -->
-<section class="bg-white py-20 sm:py-24 lg:py-28">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="text-center mb-12 sm:mb-16 reveal">
-      <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-4">
-        <span data-lang-text="en">5 stars on the App Store</span>
-        <span data-lang-text="es">5 estrellas en App Store</span>
-      </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark leading-[1.1] tracking-tight max-w-3xl mx-auto">
-        <span data-lang-text="en">What men using Lynen are saying.</span>
-        <span data-lang-text="es">Lo que dicen los hombres que ya usan Lynen.</span>
-      </h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto">
-
-      <figure class="reveal border border-black/10 rounded-3xl p-7 sm:p-8 flex flex-col bg-lynBg/40">
-        <div class="text-lynAccent text-base tracking-[0.18em] mb-4" aria-label="5 stars">★★★★★</div>
-        <h3 class="font-semibold text-lynDark text-base sm:text-lg mb-3">
-          <span data-lang-text="en">“The best stylist in one click”</span>
-          <span data-lang-text="es">“El mejor estilista en un click”</span>
-        </h3>
-        <blockquote class="text-sm text-lynText leading-relaxed flex-1 mb-5">
-          “La verdad que siempre que me voy a vestir tengo dudas de si es el mejor outfit y pierdo mucho tiempo, con esta APP me ayudará para tomar estas decisiones en muy poco tiempo 🔝”
-        </blockquote>
-        <figcaption class="text-xs text-lynText/80">
-          Juanan2997 · App Store · 27 abr 2026
-        </figcaption>
-      </figure>
-
-      <figure class="reveal reveal-d1 border border-black/10 rounded-3xl p-7 sm:p-8 flex flex-col bg-lynBg/40">
-        <div class="text-lynAccent text-base tracking-[0.18em] mb-4" aria-label="5 stars">★★★★★</div>
-        <h3 class="font-semibold text-lynDark text-base sm:text-lg mb-3">
-          <span data-lang-text="en">“Exceptional app”</span>
-          <span data-lang-text="es">“Aplicación excepcional”</span>
-        </h3>
-        <blockquote class="text-sm text-lynText leading-relaxed flex-1 mb-5">
-          “Aplicación estupenda para esos días en los que necesitas un chute de inspiración. La recomiendo 100%”
-        </blockquote>
-        <figcaption class="text-xs text-lynText/80">
-          adriax88insta · App Store · 4 mar 2026
-        </figcaption>
-      </figure>
-
-      <figure class="reveal reveal-d2 border border-black/10 rounded-3xl p-7 sm:p-8 flex flex-col bg-lynBg/40">
-        <div class="text-lynAccent text-base tracking-[0.18em] mb-4" aria-label="5 stars">★★★★★</div>
-        <h3 class="font-semibold text-lynDark text-base sm:text-lg mb-3">
-          “Great app”
-        </h3>
-        <blockquote class="text-sm text-lynText leading-relaxed flex-1 mb-5">
-          “Super useful app for events”
-        </blockquote>
-        <figcaption class="text-xs text-lynText/80">
-          Teresssa1 · App Store · 8 mar 2026
-        </figcaption>
-      </figure>
-
-    </div>
-
-    <p class="text-center mt-9 sm:mt-10 text-sm reveal reveal-d3">
-      <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener"
-         class="text-lynText hover:text-lynDark transition-colors">
-        <span data-lang-text="en">Read all reviews on App Store →</span>
-        <span data-lang-text="es">Ver todas las reseñas en App Store →</span>
-      </a>
-    </p>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     PRICING
-════════════════════════════════════════════ -->
-<section id="pricing" class="bg-white py-20 sm:py-24 lg:py-32">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="text-center mb-12 sm:mb-16 reveal">
-      <p class="text-xs font-semibold tracking-[0.15em] text-lynAccent uppercase mb-4">
-        <span data-lang-text="en">Simple pricing</span><span data-lang-text="es">Precios simples</span>
-      </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-lynDark mb-4">
-        <span data-lang-text="en">Start free. Upgrade when ready.</span>
-        <span data-lang-text="es">Empieza gratis. Mejora cuando quieras.</span>
-      </h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-5 sm:gap-6 max-w-4xl mx-auto">
-
-      <!-- Guest -->
-      <div class="reveal border border-black/10 rounded-3xl p-7 sm:p-8 flex flex-col">
-        <div class="text-xs font-semibold tracking-wider text-lynText uppercase mb-4">Guest</div>
-        <div class="text-4xl font-bold text-lynDark mb-1">Free</div>
-        <div class="text-sm text-lynText mb-7">
-          <span data-lang-text="en">No sign-up needed</span><span data-lang-text="es">Sin registro</span>
-        </div>
-        <ul class="space-y-3 mb-7 flex-1">
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span>50 <span data-lang-text="en">credits / month</span><span data-lang-text="es">créditos / mes</span></span>
-          </li>
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Outfit generation</span><span data-lang-text="es">Generación de outfits</span>
-          </li>
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">No commitment</span><span data-lang-text="es">Sin compromiso</span>
-          </li>
-        </ul>
-        <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener"
-           class="block text-center border border-black/15 text-lynDark font-semibold py-3 rounded-2xl hover:bg-black/5 transition text-sm">
-          <span data-lang-text="en">Try for free</span><span data-lang-text="es">Probar gratis</span>
-        </a>
-      </div>
-
-      <!-- Free Account -->
-      <div class="reveal reveal-d1 border border-black/10 rounded-3xl p-7 sm:p-8 flex flex-col">
-        <div class="text-xs font-semibold tracking-wider text-lynText uppercase mb-4">
-          <span data-lang-text="en">Free Account</span><span data-lang-text="es">Cuenta Gratuita</span>
-        </div>
-        <div class="text-4xl font-bold text-lynDark mb-1">Free</div>
-        <div class="text-sm text-lynText mb-7">
-          <span data-lang-text="en">Register to unlock</span><span data-lang-text="es">Regístrate para desbloquear</span>
-        </div>
-        <ul class="space-y-3 mb-7 flex-1">
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span>150 <span data-lang-text="en">credits / month</span><span data-lang-text="es">créditos / mes</span></span>
-          </li>
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Style history</span><span data-lang-text="es">Historial de estilo</span>
-          </li>
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Style streak</span><span data-lang-text="es">Racha de estilo</span>
-          </li>
-          <li class="text-sm text-lynText flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Competitions</span><span data-lang-text="es">Competiciones</span>
-          </li>
-        </ul>
-        <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener"
-           class="block text-center border border-black/15 text-lynDark font-semibold py-3 rounded-2xl hover:bg-black/5 transition text-sm">
-          <span data-lang-text="en">Create account</span><span data-lang-text="es">Crear cuenta</span>
-        </a>
-      </div>
-
-      <!-- Studio -->
-      <div class="reveal reveal-d2 bg-lynDark rounded-3xl p-7 sm:p-8 flex flex-col">
-        <div class="text-xs font-semibold tracking-wider text-white/85 uppercase mb-4">Lynen Studio</div>
-        <div class="text-4xl font-bold text-white mb-1">
-          €4.99<span class="text-lg font-normal text-white/75">/mo</span>
-        </div>
-        <div class="text-sm text-white/80 mb-7">
-          <span data-lang-text="en">Full access</span><span data-lang-text="es">Acceso completo</span>
-        </div>
-        <ul class="space-y-3 mb-7 flex-1">
-          <li class="text-sm text-white/95 flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span>500 <span data-lang-text="en">credits / month</span><span data-lang-text="es">créditos / mes</span></span>
-          </li>
-          <li class="text-sm text-white/95 flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Everything in Free</span><span data-lang-text="es">Todo lo de Free</span>
-          </li>
-          <li class="text-sm text-white/95 flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Digital wardrobe</span><span data-lang-text="es">Armario digital</span>
-          </li>
-          <li class="text-sm text-white/95 flex items-center gap-2">
-            <span class="text-lynAccent font-bold">✓</span>
-            <span data-lang-text="en">Priority AI generation</span><span data-lang-text="es">Generación IA prioritaria</span>
-          </li>
-        </ul>
-        <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener"
-           class="block text-center bg-white text-lynDark font-semibold py-3 rounded-2xl hover:bg-white/90 transition text-sm">
-          <span data-lang-text="en">Get Studio</span><span data-lang-text="es">Obtener Studio</span>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     FAQ
-════════════════════════════════════════════ -->
-<section id="faq" class="bg-lynBg py-20 sm:py-24">
-  <div class="max-w-2xl mx-auto px-5 sm:px-6">
-    <div class="text-center mb-12 sm:mb-14 reveal">
-      <h2 class="text-3xl sm:text-4xl font-bold text-lynDark">FAQ</h2>
-    </div>
-
-    <div class="divide-y divide-black/8 reveal">
-
-      <details class="py-5 group">
-        <summary class="flex items-center justify-between gap-4">
-          <span class="font-semibold text-lynDark text-sm sm:text-base">
-            <span data-lang-text="en">What is Lynen?</span>
-            <span data-lang-text="es">¿Qué es Lynen?</span>
-          </span>
-          <span class="faq-plus text-lynText text-2xl leading-none flex-shrink-0">+</span>
-        </summary>
-        <p class="mt-4 text-sm text-lynText leading-relaxed">
-          <span data-lang-text="en">Lynen is an AI-powered outfit generator and personal styling app for iOS and Android. It creates complete outfit recommendations for any occasion, rates your current looks, helps you plan your wardrobe for the week, and develops your personal style over time.</span>
-          <span data-lang-text="es">Lynen es un generador de outfits con IA y app de estilismo personal para iOS y Android. Crea recomendaciones de outfits completos para cualquier ocasión, valora tus looks, ayuda a planificar tu armario para la semana y desarrolla tu estilo personal con el tiempo.</span>
-        </p>
-      </details>
-
-      <details class="py-5 group">
-        <summary class="flex items-center justify-between gap-4">
-          <span class="font-semibold text-lynDark text-sm sm:text-base">
-            <span data-lang-text="en">Is it free to use?</span>
-            <span data-lang-text="es">¿Es gratis?</span>
-          </span>
-          <span class="faq-plus text-lynText text-2xl leading-none flex-shrink-0">+</span>
-        </summary>
-        <p class="mt-4 text-sm text-lynText leading-relaxed">
-          <span data-lang-text="en">Yes. You can use Lynen as a guest with no sign-up (50 credits/month) or create a free account (150 credits/month). The Lynen Studio plan at €4.99/month unlocks 500 credits and all features.</span>
-          <span data-lang-text="es">Sí. Puedes usar Lynen como invitado sin registro (50 créditos/mes) o crear una cuenta gratuita (150 créditos/mes). El plan Lynen Studio por €4,99/mes desbloquea 500 créditos y todas las funciones.</span>
-        </p>
-      </details>
-
-      <details class="py-5 group">
-        <summary class="flex items-center justify-between gap-4">
-          <span class="font-semibold text-lynDark text-sm sm:text-base">
-            <span data-lang-text="en">How do credits work?</span>
-            <span data-lang-text="es">¿Cómo funcionan los créditos?</span>
-          </span>
-          <span class="faq-plus text-lynText text-2xl leading-none flex-shrink-0">+</span>
-        </summary>
-        <p class="mt-4 text-sm text-lynText leading-relaxed">
-          <span data-lang-text="en">Credits are used by AI features. Generating a complete outfit costs 8 credits. Rating an outfit costs 4 credits. Credits refresh automatically every month based on your plan.</span>
-          <span data-lang-text="es">Los créditos los usan las funciones con IA. Generar un outfit completo cuesta 8 créditos. Valorar un outfit cuesta 4 créditos. Se renuevan automáticamente cada mes según tu plan.</span>
-        </p>
-      </details>
-
-      <details class="py-5 group">
-        <summary class="flex items-center justify-between gap-4">
-          <span class="font-semibold text-lynDark text-sm sm:text-base">
-            <span data-lang-text="en">Is Lynen available on iOS and Android?</span>
-            <span data-lang-text="es">¿Está disponible en iOS y Android?</span>
-          </span>
-          <span class="faq-plus text-lynText text-2xl leading-none flex-shrink-0">+</span>
-        </summary>
-        <p class="mt-4 text-sm text-lynText leading-relaxed">
-          <span data-lang-text="en">Yes. Lynen is available on the App Store (iOS) and Google Play (Android). Download it for free — no sign-up required to start generating outfits.</span>
-          <span data-lang-text="es">Sí. Lynen está disponible en la App Store (iOS) y Google Play (Android). Descárgala gratis — no necesitas registro para empezar a generar outfits.</span>
-        </p>
-      </details>
-
-      <details class="py-5 group">
-        <summary class="flex items-center justify-between gap-4">
-          <span class="font-semibold text-lynDark text-sm sm:text-base">
-            <span data-lang-text="en">Does Lynen use my photos?</span>
-            <span data-lang-text="es">¿Lynen usa mis fotos?</span>
-          </span>
-          <span class="faq-plus text-lynText text-2xl leading-none flex-shrink-0">+</span>
-        </summary>
-        <p class="mt-4 text-sm text-lynText leading-relaxed">
-          <span data-lang-text="en">Photos you upload for "Rate my outfit" or "Match a vibe" are processed only to deliver your AI styling feedback. Your data is handled securely and never shared without consent.</span>
-          <span data-lang-text="es">Las fotos que subes para "Valorar mi outfit" o "Match a vibe" se procesan únicamente para darte feedback de estilo con IA. Tus datos se gestionan de forma segura y nunca se comparten sin tu consentimiento.</span>
-        </p>
-      </details>
-
-      <details class="py-5 group">
-        <summary class="flex items-center justify-between gap-4">
-          <span class="font-semibold text-lynDark text-sm sm:text-base">
-            <span data-lang-text="en">Is Lynen for men or women?</span>
-            <span data-lang-text="es">¿Lynen es para hombres o mujeres?</span>
-          </span>
-          <span class="faq-plus text-lynText text-2xl leading-none flex-shrink-0">+</span>
-        </summary>
-        <p class="mt-4 text-sm text-lynText leading-relaxed">
-          <span data-lang-text="en">Lynen is built and tuned for men's style — our outfit recommendations and ratings work best for men's wardrobes. Anyone is welcome to use it, but if you're a woman, just know that suggestions will be calibrated for men's dress codes.</span>
-          <span data-lang-text="es">Lynen está pensada y afinada para estilo masculino — nuestras recomendaciones y valoraciones funcionan mejor con guardarropa de hombre. Cualquiera puede usarla, pero si eres mujer, ten en cuenta que las sugerencias estarán calibradas para códigos de vestimenta masculinos.</span>
-        </p>
-      </details>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════
-     DOWNLOAD CTA
-════════════════════════════════════════════ -->
-<div id="download" class="bg-lynDark py-20 sm:py-24 lg:py-32">
-  <div class="max-w-3xl mx-auto px-5 sm:px-6 text-center reveal">
-    <p class="text-xs font-semibold tracking-[0.2em] text-lynAccent uppercase mb-5 sm:mb-6">
-      <span data-lang-text="en">Available now · Free</span>
-      <span data-lang-text="es">Disponible ahora · Gratis</span>
-    </p>
-    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] tracking-tight mb-5 sm:mb-6">
-      <span data-lang-text="en">Stop guessing.<br/><em class="font-serif font-normal not-italic text-lynAccent">Start dressing.</em></span>
-      <span data-lang-text="es">Deja de dudar.<br/><em class="font-serif font-normal not-italic text-lynAccent">Empieza a vestir.</em></span>
-    </h2>
-    <p class="text-white/85 text-base sm:text-lg mb-8 sm:mb-10 max-w-sm mx-auto">
-      <span data-lang-text="en">Download Lynen free. No sign-up needed to start generating outfits.</span>
-      <span data-lang-text="es">Descarga Lynen gratis. No necesitas registro para empezar a generar outfits.</span>
-    </p>
-    <div class="flex flex-wrap items-center gap-3 sm:gap-4 justify-center">
-      <a href="https://apps.apple.com/es/app/lynen/id6756376550" target="_blank" rel="noopener" class="btn-store btn-store-light">
-        <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-        </svg>
-        App Store
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.lynen.app&pcampaignid=web_share" target="_blank" rel="noopener"
-         class="transition-all hover:scale-[1.03] active:scale-[0.97]">
-        <img src="google-store.png" alt="Get it on Google Play" class="h-[50px] w-auto" />
-      </a>
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <div class="sub" style="font-size:.85rem" data-en="Today's score">Tu nota de hoy</div>
+      <div class="score">7,8</div>
+      <div class="box" style="background:var(--ink);color:var(--bg)"><b style="font-weight:500" data-en="Works:">Funciona:</b> <span data-en="the contrast between the shirt and the chinos.">el contraste entre camisa y chino.</span></div>
+      <div class="box" style="background:var(--card)"><b style="font-weight:500" data-en="Change:">Cambia:</b> <span data-en="white trainers for a suede loafer.">zapatilla blanca por un mocasín de ante.</span></div>
+      <div class="box" style="background:var(--accent);color:var(--on-accent);text-align:center;font-weight:500;margin-top:38px" data-en="Give me a better look">Dame un look mejor</div>
     </div>
   </div>
 </div>
 
-
-<!-- ═══════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════ -->
-<footer class="bg-black py-14 sm:py-16">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6">
-    <div class="grid sm:grid-cols-2 md:grid-cols-5 gap-10 mb-10 sm:mb-12">
-
-      <div class="sm:col-span-2">
-        <img src="lynen-logo.png" alt="Lynen" class="h-9 w-auto mb-4" style="filter:invert(1) saturate(0) brightness(1.2);opacity:0.85;" />
-        <p class="text-white/75 text-sm leading-relaxed max-w-xs">
-          <span data-lang-text="en">The AI outfit generator and personal stylist, built for men. Free on iOS and Android.</span>
-          <span data-lang-text="es">El generador de outfits con IA y estilista personal, pensado para hombres. Gratis en iOS y Android.</span>
-        </p>
+<section id="como" class="dark-band">
+  <div class="wrap">
+    <h2 style="margin-bottom:36px" data-en="Three things, done well">Tres cosas, bien hechas</h2>
+    <div class="grid">
+      <div class="feat">
+        <h3 data-en="Rate my look">Valora mi look</h3>
+        <p class="sub" data-en="One photo and you get a score, what works and what to change before you leave.">Una foto y tienes nota, qué funciona y qué cambiar antes de salir.</p>
       </div>
-
-      <div>
-        <div class="text-xs font-semibold tracking-wider text-white/65 uppercase mb-4">Product</div>
-        <ul class="space-y-3">
-          <li><a href="#features" class="text-sm text-white/65 hover:text-white transition-colors">
-            <span data-lang-text="en">Features</span><span data-lang-text="es">Funciones</span>
-          </a></li>
-          <li><a href="#how" class="text-sm text-white/65 hover:text-white transition-colors">
-            <span data-lang-text="en">How it works</span><span data-lang-text="es">Cómo funciona</span>
-          </a></li>
-          <li><a href="#pricing" class="text-sm text-white/65 hover:text-white transition-colors">
-            <span data-lang-text="en">Pricing</span><span data-lang-text="es">Precios</span>
-          </a></li>
-          <li><a href="#faq" class="text-sm text-white/65 hover:text-white transition-colors">FAQ</a></li>
-          <li><a href="/download/" class="text-sm text-white/65 hover:text-white transition-colors">
-            <span data-lang-text="en">Download app</span><span data-lang-text="es">Descargar app</span>
-          </a></li>
-        </ul>
+      <div class="feat">
+        <h3 data-en="Quick look">Look rápido</h3>
+        <p class="sub" data-en="Pick the occasion and the style. Lynen dresses you for the weather outside.">Dices la ocasión y el estilo. Lynen te viste según el tiempo que hace.</p>
       </div>
-
-      <div>
-        <div class="text-xs font-semibold tracking-wider text-white/65 uppercase mb-4">Legal</div>
-        <ul class="space-y-3">
-          <li><a href="/privacy-policy.html" class="text-sm text-white/65 hover:text-white transition-colors">
-            <span data-lang-text="en">Privacy Policy</span><span data-lang-text="es">Política de Privacidad</span>
-          </a></li>
-          <li><a href="mailto:info@lynenapp.com" class="text-sm text-white/65 hover:text-white transition-colors">info@lynenapp.com</a></li>
-        </ul>
+      <div class="feat">
+        <h3 data-en="From a piece">Desde una prenda</h3>
+        <p class="sub" data-en="Show a piece you own and get complete looks built around it.">Enseñas una prenda tuya y te da looks completos alrededor de ella.</p>
       </div>
-
-      <div>
-        <div class="text-xs font-semibold tracking-wider text-white/65 uppercase mb-4">
-          <span data-lang-text="en">Follow us</span><span data-lang-text="es">Síguenos</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <a href="https://www.instagram.com/lynenapp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-             class="text-white/65 hover:text-lynAccent transition-colors">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </a>
-          <a href="https://www.tiktok.com/@lynenapp" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
-             class="text-white/65 hover:text-lynAccent transition-colors">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
     </div>
+  </div>
+</section>
 
+<section id="planes">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en="Plans">Planes</h2>
+      <div class="toggle" role="group" aria-label="Facturación">
+        <button type="button" id="m" aria-pressed="true" data-en="Monthly">Mensual</button>
+        <button type="button" id="a" aria-pressed="false"><span data-en="Annual">Anual</span> <span class="tag">−33%</span></button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="plan">
+        <h3>Nota</h3>
+        <div class="price"><span data-m="2,99 €" data-a="2,00 €">2,99 €</span><small data-en=" /mo"> /mes</small></div>
+        <ul><li data-en="1 rating a day">1 valoración al día</li></ul>
+        <p class="year" data-year="23,99 €"></p>
+      </div>
+      <div class="plan">
+        <h3>Look</h3>
+        <div class="price"><span data-m="6,99 €" data-a="4,67 €">6,99 €</span><small data-en=" /mo"> /mes</small></div>
+        <ul><li data-en="3 ratings a day">3 valoraciones al día</li><li data-en="1 quick look a day + 2 tweaks">1 look rápido al día + 2 retoques</li></ul>
+        <p class="year" data-year="55,99 €"></p>
+      </div>
+      <div class="plan best">
+        <h3>Estilista <span class="tag" data-en="Most popular">Más popular</span></h3>
+        <div class="price"><span data-m="7,99 €" data-a="5,33 €">7,99 €</span><small data-en=" /mo"> /mes</small></div>
+        <ul><li data-en="Unlimited ratings">Valoraciones sin límite</li><li data-en="5 looks a day with advanced options">5 looks al día con opciones avanzadas</li><li data-en="Looks built around a piece you own">Looks a partir de una prenda tuya</li></ul>
+        <p class="year" data-year="63,99 €"></p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:20px;font-size:.95rem" data-en="Subscriptions are bought in the app and renew until you cancel from the App Store or Google Play.">Las suscripciones se contratan en la app y se renuevan hasta que canceles desde App Store o Google Play.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap grid">
+    <div class="quote"><p>“El mejor estilista en un click”</p><p class="sub" style="font-size:.95rem" data-en="App Store review">Reseña en App Store</p></div>
+    <div class="quote"><p>“Aplicación excepcional”</p><p class="sub" style="font-size:.95rem" data-en="App Store review">Reseña en App Store</p></div>
+    <div class="quote"><p>“Great app”</p><p class="sub" style="font-size:.95rem" data-en="App Store review">Reseña en App Store</p></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:20px" data-en="Questions">Preguntas</h2>
+    <details><summary data-en="Is Lynen paid?">¿Lynen es de pago?</summary><p data-en="Yes. There are three plans from €2.99 a month. With the annual plan the first week is free and you pay 33% less.">Sí. Hay tres planes desde 2,99 € al mes. Con el plan anual la primera semana es gratis y pagas un 33 % menos.</p></details>
+    <details><summary data-en="Can I cancel whenever I want?">¿Puedo cancelar cuando quiera?</summary><p data-en="Yes. The subscription is managed and cancelled from your App Store or Google Play account.">Sí. La suscripción se gestiona y se cancela desde tu cuenta de App Store o Google Play.</p></details>
+    <details><summary data-en="What happens to my photos?">¿Qué pasa con mis fotos?</summary><p data-en="Your photos are private. They are used to rate your outfit and detect your clothes, and you can delete your account and everything in it from the app.">Tus fotos son privadas. Se usan para valorar tu look y detectar tus prendas, y puedes borrar tu cuenta y todo su contenido desde la app.</p></details>
+    <details><summary data-en="Does it work on iPhone and Android?">¿Funciona en iPhone y Android?</summary><p data-en="Yes, Lynen is on the App Store and on Google Play.">Sí, Lynen está en App Store y en Google Play.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-en="Lynen · Made in Valencia">Lynen · Hecho en Valencia</span>
+    <nav aria-label="Pie">
+      <a href="/outfit-de-la-semana/" data-en="Outfit of the week">Outfit de la semana</a>
+      <a href="/privacy-policy.html" data-en="Privacy">Privacidad</a>
+      <a href="mailto:info@lynenapp.com" data-en="Contact">Contacto</a>
+      <a href="https://www.instagram.com/lynenapp/">Instagram</a>
+      <a href="https://www.tiktok.com/@lynenapp">TikTok</a>
+    </nav>
   </div>
 </footer>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Lynen",
-  "url": "https://www.lynenapp.com",
-  "logo": "https://www.lynenapp.com/lynen-logo.png",
-  "description": "AI outfit generator and personal stylist for men on iOS and Android",
-  "sameAs": [
-    "https://www.instagram.com/lynenapp/",
-    "https://www.tiktok.com/@lynenapp"
-  ]
-}
-</script>
-
-
-<!-- ═══════════════════════════════════════════
-     SCRIPTS
-════════════════════════════════════════════ -->
-<script>
-  // ── Language toggle ──
-  const html = document.documentElement;
-  function toggleLang() {
-    html.dataset.lang = html.dataset.lang === 'en' ? 'es' : 'en';
-  }
-  document.getElementById('lang-toggle').addEventListener('click', toggleLang);
-  document.getElementById('lang-toggle-m').addEventListener('click', toggleLang);
-
-  // ── Navbar scroll ──
-  const navbar = document.getElementById('navbar');
-  function updateNavbar() {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-  }
-  window.addEventListener('scroll', updateNavbar, { passive: true });
-  updateNavbar();
-
-  // ── Mobile hamburger ──
-  const mobileBtn  = document.getElementById('mobile-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const hb1 = document.getElementById('hb1');
-  const hb2 = document.getElementById('hb2');
-  const hb3 = document.getElementById('hb3');
-  let menuOpen = false;
-
-  function closeMobileMenu() {
-    menuOpen = false;
-    mobileMenu.classList.remove('open');
-    hb1.style.transform = '';
-    hb2.style.opacity  = '';
-    hb3.style.transform = '';
-  }
-
-  mobileBtn.addEventListener('click', () => {
-    menuOpen = !menuOpen;
-    mobileMenu.classList.toggle('open', menuOpen);
-    if (menuOpen) {
-      hb1.style.transform = 'translateY(6.5px) rotate(45deg)';
-      hb2.style.opacity   = '0';
-      hb3.style.transform = 'translateY(-6.5px) rotate(-45deg)';
-    } else {
-      closeMobileMenu();
-    }
-  });
-
-  document.querySelectorAll('[data-mob-link]').forEach(l => l.addEventListener('click', closeMobileMenu));
-
-  // ── Scroll reveal ──
-  window.revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-</script>
-
-<!-- GSAP Block A: Word-split hero H1 into .hero-word spans for stagger -->
 <script>
 (function () {
-  if (window.__gsapFailed || typeof gsap === 'undefined') return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var h1 = document.getElementById('hero-h1');
-  if (!h1) return;
-  h1.querySelectorAll('[data-lang-text]').forEach(function (span) {
-    var nodes = Array.from(span.childNodes);
-    var frag = document.createDocumentFragment();
-    nodes.forEach(function (node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.textContent.split(/(\s+)/).forEach(function (chunk) {
-          if (/\s/.test(chunk)) {
-            frag.appendChild(document.createTextNode(chunk));
-          } else if (chunk) {
-            var w = document.createElement('span');
-            w.className = 'hero-word';
-            w.style.display = 'inline-block';
-            w.textContent = chunk;
-            frag.appendChild(w);
-          }
-        });
-      } else {
-        var w = document.createElement('span');
-        w.className = 'hero-word';
-        w.style.display = 'inline-block';
-        w.appendChild(node.cloneNode(true));
-        frag.appendChild(w);
-      }
-    });
-    while (span.firstChild) { span.removeChild(span.firstChild); }
-    span.appendChild(frag);
-  });
-})();
-</script>
-
-<!-- GSAP Block B: Animations init -->
-<script>
-(function () {
-  if (window.__gsapFailed || typeof gsap === 'undefined') return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Unobserve GSAP-owned feature text blocks from IntersectionObserver,
-  // then immediately override the .reveal CSS (opacity:0) so the container
-  // is visible — GSAP animates the children, not the container itself.
-  ['feat01-text','feat02-text','feat03-text','feat04-text'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el && window.revealObs) window.revealObs.unobserve(el);
-    if (el) {
-      el.style.transition = 'none';
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    }
-  });
-
-  var EASE_OUT  = 'power3.out';
-  var EASE_SOFT = 'power2.out';
-
-  // ── Hero entrance ──
-  gsap.set('#hero-badge',  { opacity: 0, y: -12 });
-  gsap.set('.hero-word',   { opacity: 0, y: 20, filter: 'blur(4px)' });
-  gsap.set('#hero-sub',    { opacity: 0, y: 15 });
-  gsap.set('#hero-ctas a, #hero-ctas .transition-all', { opacity: 0, y: 12 });
-  gsap.set('.hero-stat-item', { opacity: 0, y: 10 });
-  gsap.set('#hero-phone-l', { opacity: 0, x: -28 });
-  gsap.set('#hero-phone-r', { opacity: 0, x: 22 });
-
-  gsap.timeline({ defaults: { ease: EASE_OUT } })
-    .to('#hero-badge',  { opacity: 1, y: 0, duration: 0.5, delay: 0.2 })
-    .to('.hero-word',   { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, stagger: 0.07 }, '-=0.3')
-    .to('#hero-sub',    { opacity: 1, y: 0, duration: 0.55 }, '-=0.35')
-    .to('#hero-ctas a, #hero-ctas .transition-all', { opacity: 1, y: 0, duration: 0.45, stagger: 0.1 }, '-=0.3')
-    .to('.hero-stat-item', { opacity: 1, y: 0, duration: 0.45, stagger: 0.07 }, '-=0.25')
-    .to('#hero-phone-l', { opacity: 1, x: 0, duration: 0.75, ease: EASE_SOFT }, '-=0.55')
-    .to('#hero-phone-r', { opacity: 1, x: 0, duration: 0.65, ease: EASE_SOFT }, '-=0.65')
-    .call(function () {
-      document.getElementById('hero-phone-l').classList.add('floating');
-      document.getElementById('hero-phone-r').classList.add('floating', 'delay-float');
-    });
-
-  // ── Hero phone parallax via CSS custom property ──
-  ScrollTrigger.create({
-    trigger: 'section.min-h-screen',
-    start: 'top top',
-    end: 'bottom top',
-    scrub: 1.5,
-    onUpdate: function (self) {
-      var c = document.getElementById('hero-phones-container');
-      if (c) c.style.setProperty('--phone-parallax', (self.progress * -55) + 'px');
-    }
-  });
-
-  // ── Feature sections ──
-  function animateFeat(sectionId, phoneId, textId, phoneFromX) {
-    var section = document.getElementById(sectionId);
-    var phone   = document.getElementById(phoneId);
-    var text    = document.getElementById(textId);
-    if (!section || !phone || !text) return;
-
-    var line    = text.querySelector('.accent-line');
-    var eyebrow = text.querySelector('p.text-xs');
-    var h2      = text.querySelector('h2');
-    var para    = text.querySelector('p.text-lynText');
-    var bullets = text.querySelectorAll('li');
-
-    [line, eyebrow, h2, para].concat(Array.from(bullets)).forEach(function (el) {
-      if (el) el.setAttribute('data-gsap', '');
-    });
-
-    gsap.set(phone,   { opacity: 0, x: phoneFromX });
-    gsap.set(line,    { scaleX: 0, transformOrigin: 'left center' });
-    gsap.set(eyebrow, { opacity: 0, y: 8 });
-    gsap.set(h2,      { opacity: 0, y: 20 });
-    if (para)           gsap.set(para,    { opacity: 0, y: 15 });
-    if (bullets.length) gsap.set(bullets, { opacity: 0, y: 10 });
-
-    gsap.timeline({
-      scrollTrigger: { trigger: section, start: 'top 72%', toggleActions: 'play none none none' },
-      defaults: { ease: EASE_OUT }
-    })
-      .to(phone,   { opacity: 1, x: 0, duration: 0.8, ease: EASE_SOFT })
-      .to(line,    { scaleX: 1, duration: 0.4 },                        '-=0.45')
-      .to(eyebrow, { opacity: 1, y: 0, duration: 0.4 },                 '-=0.3')
-      .to(h2,      { opacity: 1, y: 0, duration: 0.55 },                '-=0.3')
-      .to(para,    { opacity: 1, y: 0, duration: 0.5 },                 '-=0.35')
-      .to(bullets, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08 }, '-=0.3');
+  // Language: ?lang= wins, then the last choice, then the browser. Spanish is the page as written.
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('lynen.lang'); } catch (e) {}
+  var lang = q === 'en' || q === 'es' ? q : saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function (n) { n.setAttribute('data-es', n.textContent); });
+  var btn = document.getElementById('lang');
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    nodes.forEach(function (n) { n.textContent = n.getAttribute(l === 'en' ? 'data-en' : 'data-es'); });
+    btn.textContent = l === 'en' ? 'ES' : 'EN';
+    if (l === 'en') document.title = 'Lynen: your AI stylist. Rate your outfit and dress better';
+    try { localStorage.setItem('lynen.lang', l); } catch (e) {}
+    year();
   }
+  btn.addEventListener('click', function () { apply(lang === 'en' ? 'es' : 'en'); });
 
-  animateFeat('feat-01', 'feat01-phone', 'feat01-text', -30);
-  animateFeat('feat-02', 'feat02-phone', 'feat02-text',  30);
-  animateFeat('feat-03', 'feat03-phone', 'feat03-text', -30);
-  animateFeat('feat-04', 'feat04-phone', 'feat04-text',  30);
-
-  // ── Feature grid ──
-  var gridCards = document.querySelectorAll('#feat-grid .feat-card');
-  if (gridCards.length) {
-    gsap.set(gridCards, { opacity: 0, y: 25, scale: 0.97 });
-    ScrollTrigger.create({
-      trigger: '#feat-grid',
-      start: 'top 80%',
-      onEnter: function () {
-        gsap.to(gridCards, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.13, ease: EASE_OUT });
-      }
+  // Billing toggle: monthly by default; annual shows the per-month equivalent and the yearly total.
+  var annual = false, m = document.getElementById('m'), a = document.getElementById('a');
+  function year() {
+    document.querySelectorAll('[data-year]').forEach(function (p) {
+      p.textContent = annual ? p.getAttribute('data-year') + (lang === 'en' ? ' a year · first week free' : ' al año · primera semana gratis') : '';
     });
   }
-
+  function bill(on) {
+    annual = on;
+    m.setAttribute('aria-pressed', String(!on));
+    a.setAttribute('aria-pressed', String(on));
+    document.querySelectorAll('[data-m]').forEach(function (s) { s.textContent = s.getAttribute(on ? 'data-a' : 'data-m'); });
+    year();
+  }
+  m.addEventListener('click', function () { bill(false); });
+  a.addEventListener('click', function () { bill(true); });
+  if (lang === 'en') apply('en');
 })();
 </script>
-
 </body>
 </html>
