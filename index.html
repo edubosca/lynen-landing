@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="lynen-icon-v4.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lynen","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","url":"https://www.lynenapp.com","description":"Estilista con IA: valora tu look, te propone un look para cada ocasión y combina la prenda que ya tienes.","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"2.99","highPrice":"7.99","offerCount":"3"}}
 </script>
@@ -38,173 +38,370 @@
 ]}
 </script>
 <style>
-:root{--bg:#DFBFA0;--ink:#7A3E26;--accent:#0C45B0;--on-accent:#FBF1E6;--card:#E9D1B8;--card-hi:#F3E3D2;--line:#C9A27E;--sub:#7A3E26;--sub-ink:#EBD6C0;--ink2:#6A3420}
+/* Lynen · web. Structure, type and motion follow Carrete's web (same family);
+   the colours are Lynen's: sand and terracotta, with cobalt only on what must
+   be noticed (main action, marked word, tags). */
+:root{
+  --bg:#DFBFA0;--ink:#7A3E26;--ink2:#6A3420;--accent:#0C45B0;--on-accent:#FBF1E6;
+  --card:#E9D1B8;--card-hi:#F3E3D2;--line:#C9A27E;--sub-ink:#EBD6C0;
+  --display:"Gloock",ui-serif,Georgia,serif;--serif:"Newsreader",ui-serif,Georgia,serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
 img{max-width:100%;display:block}
-a{color:var(--ink)}
-h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:400;margin:0;line-height:1.05}
-h1{font-size:clamp(2.7rem,6.2vw,4.6rem)}
-h2{font-size:clamp(2rem,4vw,3rem)}
-h3{font-size:1.6rem}
-p{margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.sub{color:var(--sub)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:14px;border:2px solid var(--ink);font-weight:500;font-size:1.05rem;text-decoration:none;color:var(--ink);background:transparent;transition:transform .12s ease}
-.btn:active{transform:scale(.97)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.dark{background:var(--ink);color:var(--bg)}
-.tag{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:2px 8px;font-size:.85rem;font-weight:500;vertical-align:middle}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
-header nav a{text-decoration:none}
-.lang{background:none;border:1.5px solid var(--ink);border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;font:500 .9rem 'Outfit',sans-serif;color:var(--ink);cursor:pointer}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:40px;padding-bottom:72px}
-.hero .copy{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px}
-.hero .lead{font-size:1.25rem;max-width:34rem}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance}
+h3{font-family:var(--serif);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:640px){.wrap{padding:0 24px}}
+section{padding:112px 0}
+@media(max-width:760px){section{padding:76px 0}}
+
+/* Type */
+.eyebrow{font:500 .75rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.h-hero{font-size:clamp(3rem,7.2vw,6.25rem);line-height:1.1;letter-spacing:-.025em}
+.h-sec{font-size:clamp(2.25rem,4.6vw,4rem);line-height:1.14;letter-spacing:-.02em}
+.lead{font-size:1.1875rem;line-height:1.6;max-width:540px}
+.mark{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--on-accent);padding:0 .12em;
+  background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 78%/100% 1.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.band .mark{color:var(--ink);background-image:linear-gradient(var(--bg),var(--bg))}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3rem;padding:0 1.5rem;border-radius:9999px;
+  font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,summary:focus-visible,.toggle button:focus-visible,.lang:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-accent{background:var(--accent);color:var(--on-accent);box-shadow:0 10px 40px -12px var(--accent)}
+.btn-accent:hover{box-shadow:0 0 0 4px rgb(12 69 176 / .18),0 14px 50px -8px var(--accent)}
+.btn-lg{min-height:3.5rem;padding:0 1.75rem;font-size:1.0625rem}
+.btn-line{border-color:var(--ink);font-weight:500}
+.btn-sand{background:var(--bg);color:var(--ink)}
+.btn-line-light{border-color:var(--on-accent);color:var(--on-accent);font-weight:500}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgb(223 191 160 / .9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header nav{display:flex;align-items:center;gap:28px}
+header nav a.link{text-decoration:none;font-size:.9375rem;font-weight:500}
+header nav a.link:hover{text-decoration:underline;text-underline-offset:4px}
+.lang{min-width:44px;min-height:44px;border-radius:9999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 .75rem var(--mono);letter-spacing:.08em;cursor:pointer}
+header .btn{min-height:2.75rem;padding:0 1.25rem;font-size:.9375rem}
+@media(max-width:860px){header nav a.link{display:none}header nav{gap:10px}}
+
+/* Hero */
+.hero{padding:48px 0 96px;position:relative}
+.hero .wrap{display:grid;gap:56px;align-items:center}
+@media(min-width:900px){.hero{padding-top:64px}.hero .wrap{grid-template-columns:1fr 1fr}}
+.hero .copy{display:flex;flex-direction:column;gap:28px;align-items:flex-start}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.phone{flex:1 1 280px;display:flex;justify-content:center}
-.phone .screen{width:270px;border-radius:38px;border:9px solid var(--ink);background:var(--card-hi);padding:26px 16px 18px;display:flex;flex-direction:column;gap:12px}
-.phone .score{font-family:'Gloock',serif;font-size:5.4rem;line-height:1}
-.phone .box{border-radius:14px;padding:12px;font-size:.9rem;line-height:1.4}
-.dark-band{background:var(--ink);color:var(--bg)}
-.dark-band .sub{color:var(--sub-ink)}
-section{padding:72px 0}
-.grid{display:flex;flex-wrap:wrap;gap:20px}
-.grid>*{flex:1 1 260px}
-.feat{background:var(--ink2);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
-.toggle{display:inline-flex;background:#D2AE8A;border-radius:14px;padding:4px;gap:4px}
-.toggle button{min-height:46px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 1rem 'Outfit',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:.875rem}
+.checks li{display:flex;align-items:center;gap:8px}
+.checks li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.stage{position:relative;display:flex;justify-content:center}
+.phone{width:min(340px,86vw);border-radius:44px;background:var(--ink);padding:10px;rotate:3deg;box-shadow:0 40px 80px -30px rgb(60 25 10 / .55);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.screen{border-radius:36px;background:var(--bg);padding:26px 20px 22px;display:flex;flex-direction:column;gap:12px}
+.screen .eyebrow{font:600 .6875rem/1.4 var(--sans);letter-spacing:.16em}
+.score{font:400 5.5rem/1 var(--display)}
+.screen h4{margin:0;font:600 1.125rem/1.35 var(--serif)}
+.box{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:4px;font-size:.9375rem;line-height:1.5}
+.box.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.box.ink .eyebrow{color:var(--sub-ink)}
+.pill{margin-top:8px;border-radius:9999px;background:var(--accent);color:var(--on-accent);text-align:center;font-weight:600;padding:16px;box-shadow:0 10px 30px -12px var(--accent)}
+.sticker{position:absolute;right:max(0px,calc(50% - 230px));top:-6px;width:112px;height:112px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1;animation:wobble 3.2s ease-in-out infinite;box-shadow:0 16px 40px -14px var(--accent)}
+.sticker b{font:400 2rem/1 var(--display)}
+.sticker span{font:500 .625rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+@keyframes wobble{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(-4deg) scale(1.04)}}
+
+/* Problem */
+.two{display:grid;gap:56px;align-items:start}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.stack{display:flex;flex-direction:column;gap:24px}
+.num-list{display:flex;flex-direction:column}
+.num-list li{display:flex;gap:20px;align-items:flex-start;padding:24px 0;border-top:1px solid var(--line)}
+.num-list .n{font:500 .8125rem/1 var(--mono);padding-top:6px}
+.num-list h3{font:600 1.1875rem/1.4 var(--sans)}
+.num-list p{margin-top:4px}
+.num-list li.answer{border:0;border-radius:20px;background:var(--accent);color:var(--on-accent);padding:24px;margin-top:8px}
+.num-list li.answer h3{font-weight:700}
+
+/* Bands */
+.band{background:var(--ink);color:var(--bg)}
+.band .eyebrow{color:var(--sub-ink)}
+.sec-head{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end;justify-content:space-between;margin-bottom:56px}
+.sec-head .t{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.sec-head p{max-width:360px;font-size:1.0625rem}
+.grid3{display:grid;gap:20px}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.step{min-height:340px;display:flex;flex-direction:column;gap:16px;border-radius:24px;background:var(--bg);color:var(--ink);padding:28px}
+@media(min-width:640px){.step{padding:32px}}
+@media(max-width:899px){.step{min-height:0}.plan .top{min-height:0}}
+.step .n{font:700 3.75rem/1 var(--mono)}
+.step h3{font:400 1.875rem/1.2 var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.chips span{border-radius:9999px;border:1px solid var(--ink);padding:6px 10px;font:500 .75rem var(--mono)}
+
+/* Plans */
+.toggle{display:inline-flex;padding:4px;border-radius:9999px;border:1px solid var(--line);background:var(--card)}
+.toggle button{min-height:44px;padding:0 20px;border:0;border-radius:9999px;background:none;color:var(--ink);font:600 .875rem var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s ease,color .2s ease}
 .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.plan{background:var(--card);border:2px solid var(--card);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.plan.best{background:var(--card-hi);border-color:var(--accent)}
-.plan .price{font-size:2.1rem;font-weight:500}
-.plan .price small{font-size:1rem;font-weight:400;color:var(--sub)}
-.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;color:var(--sub)}
-.plan .year{font-size:.95rem;color:var(--sub);min-height:1.5em}
-.quote{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px}
-.quote p:first-child{font-family:'Gloock',serif;font-size:1.45rem;line-height:1.2}
-details{border-top:1px solid var(--line);padding:6px 0}
-details summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:500;font-size:1.1rem}
-details p{padding:0 0 16px;color:var(--sub);max-width:46rem}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px;font-size:.95rem;color:var(--sub)}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.tag{display:inline-block;border-radius:9999px;background:var(--accent);color:var(--on-accent);font:600 .6875rem/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;white-space:nowrap}
+.plan{display:flex;flex-direction:column;gap:16px;border-radius:24px;border:1px solid var(--line);background:var(--card);padding:28px;transition:transform .2s ease,border-color .2s ease}
+.plan:hover{transform:translateY(-4px);border-color:var(--ink)}
+.plan.best{background:var(--card-hi);border:1.5px solid var(--ink)}
+.plan .top{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-height:62px;justify-content:flex-end}
+.plan h3{font:500 1.5rem/1.3 var(--serif)}
+.price{font:400 3.25rem/1 var(--display);display:flex;align-items:baseline;gap:6px}
+.price small{font:400 .875rem var(--sans)}
+.plan ul{display:flex;flex-direction:column;gap:8px;font-size:.9375rem}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none;margin-top:.6em}
+.year{font-size:.8125rem;min-height:1.3em;margin-top:auto}
+.under{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:36px}
+.under p{font-size:.875rem;max-width:560px}
+
+/* Reviews */
+.quote{display:flex;flex-direction:column;gap:20px;border-radius:24px;background:var(--bg);color:var(--ink);padding:28px}
+@media(min-width:640px){.quote{padding:32px}}
+.quote .glyph{font:400 4.375rem/.6 var(--display);height:28px}
+.quote blockquote{font:500 1.5rem/1.35 var(--serif)}
+.quote figcaption{margin-top:auto;font:500 .6875rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+/* FAQ */
+.faq{display:grid;gap:48px;align-items:start}
+@media(min-width:900px){.faq{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;cursor:pointer;list-style:none;font:600 1.0625rem/1.4 var(--sans)}
+@media(min-width:640px){summary{font-size:1.1875rem}}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.625rem/1 var(--sans);transition:transform .2s ease;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;max-width:640px}
+
+/* Final call */
+.final{background:var(--accent);color:var(--on-accent);padding:112px 0 128px;position:relative;overflow:hidden}
+.final .wrap{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.final h2{font-size:clamp(3rem,7vw,6.75rem);line-height:.98;letter-spacing:-.03em;max-width:820px}
+.final p{font-size:1.25rem;font-weight:500;line-height:1.4;max-width:560px}
+.final .note{font:500 .8125rem var(--mono);letter-spacing:.06em}
+.final .card{display:none}
+@media(min-width:1024px){.final .card{display:flex;flex-direction:column;gap:6px;position:absolute;right:max(24px,calc(50% - 560px));top:50%;width:280px;translate:0 -50%;rotate:6deg;
+  border-radius:28px;background:var(--bg);color:var(--ink);padding:28px;box-shadow:0 30px 60px -20px rgb(0 0 0 / .45)}}
+.final .card .score{font-size:6.5rem}
+.final .card .eyebrow{font:600 .6875rem/1.4 var(--sans);letter-spacing:.16em}
+.final .card h4{margin:0;font:600 1.125rem/1.35 var(--serif)}
+
+/* Footer */
+footer{padding:40px 0 48px;border-top:1px solid var(--line);font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Motion: content rises once when it enters the screen. */
+.js .rise{opacity:0;transform:translateY(12px)}
+.js .rise.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .phone,.sticker,.dot{animation:none}
+  .js .rise{opacity:1;transform:none}
+  .btn,.plan{transition:none}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a href="/" aria-label="Lynen"><img src="lynen-logo-v4.png" alt="Lynen" width="122" height="46"></a>
+    <a href="/" aria-label="Lynen"><img src="lynen-logo-v4.png" alt="Lynen" width="107" height="40"></a>
     <nav aria-label="Principal">
-      <a href="#como" data-en="How it works">Cómo funciona</a>
-      <a href="#planes" data-en="Plans">Planes</a>
+      <a class="link" href="#como" data-en="How it works">Cómo funciona</a>
+      <a class="link" href="#planes" data-en="Plans">Planes</a>
+      <a class="link" href="#faq" data-en="Questions">Preguntas</a>
       <button class="lang" id="lang" type="button" aria-label="Change language">EN</button>
-      <a class="btn dark" href="#descargar" data-en="Download">Descargar</a>
+      <a class="btn btn-accent" href="#descargar" data-en="Download">Descargar</a>
     </nav>
   </div>
 </header>
 
 <main>
-<div class="wrap hero">
-  <div class="copy">
-    <h1 data-en="Leave home knowing you look right.">Sal de casa sabiendo que vas bien.</h1>
-    <p class="lead sub" data-en="Lynen scores your outfit, suggests one for every occasion and builds looks around the clothes you already own. In seconds, no fashion knowledge needed.">Lynen pone nota a tu look, te propone uno para cada ocasión y combina la prenda que ya tienes. En segundos y sin saber de moda.</p>
-    <div class="cta" id="descargar">
-      <a class="btn primary" href="https://apps.apple.com/es/app/lynen/id6756376550" data-en="Download on the App Store">Descargar en App Store</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.lynen.app" data-en="Get it on Google Play">Descargar en Google Play</a>
+<div class="hero">
+  <div class="wrap">
+    <div class="copy rise">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-en="Your AI stylist · iOS and Android">Tu estilista con IA · iOS y Android</span></div>
+      <h1 class="h-hero"><span data-en="Leave home knowing you look ">Sal de casa sabiendo que vas </span><span class="mark" data-en="right.">bien.</span></h1>
+      <p class="lead" data-en="Lynen scores your outfit, suggests one for every occasion and builds looks around the clothes you already own. In seconds, no fashion knowledge needed.">Lynen pone nota a tu look, te propone uno para cada ocasión y combina la prenda que ya tienes. En segundos y sin saber de moda.</p>
+      <div class="cta" id="descargar">
+        <a class="btn btn-accent btn-lg" href="https://apps.apple.com/es/app/lynen/id6756376550" data-en="Download on the App Store">Descargar en App Store</a>
+        <a class="btn btn-line btn-lg" href="https://play.google.com/store/apps/details?id=com.lynen.app" data-en="Get it on Google Play">Descargar en Google Play</a>
+      </div>
+      <ul class="checks">
+        <li data-en="From €2.99 a month">Desde 2,99 € al mes</li>
+        <li data-en="First week free on the annual plan">Primera semana gratis con el plan anual</li>
+        <li data-en="Cancel whenever you want">Cancelas cuando quieras</li>
+      </ul>
     </div>
-    <p class="sub" style="font-size:.95rem" data-en="From €2.99 a month. With the annual plan, the first week is free.">Desde 2,99 € al mes. Con el plan anual, la primera semana es gratis.</p>
-  </div>
-  <div class="phone" aria-hidden="true">
-    <div class="screen">
-      <div class="sub" style="font-size:.85rem" data-en="Today's score">Tu nota de hoy</div>
-      <div class="score">7,8</div>
-      <div class="box" style="background:var(--ink);color:var(--bg)"><b style="font-weight:500" data-en="Works:">Funciona:</b> <span data-en="the contrast between the shirt and the chinos.">el contraste entre camisa y chino.</span></div>
-      <div class="box" style="background:var(--card)"><b style="font-weight:500" data-en="Change:">Cambia:</b> <span data-en="white trainers for a suede loafer.">zapatilla blanca por un mocasín de ante.</span></div>
-      <div class="box" style="background:var(--accent);color:var(--on-accent);text-align:center;font-weight:500;margin-top:38px" data-en="Give me a better look">Dame un look mejor</div>
+    <div class="stage rise" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="eyebrow" data-en="Your score">Tu nota</div>
+          <div class="score">7,8</div>
+          <h4 data-en="Blue shirt and beige chinos">Camisa azul y chino beige</h4>
+          <div class="box ink"><div class="eyebrow" data-en="Works">Funciona</div><span data-en="The contrast between the shirt and the chinos.">El contraste entre camisa y chino.</span></div>
+          <div class="box"><div class="eyebrow" data-en="Change">Cambia</div><span data-en="White trainers for a suede loafer.">Zapatilla blanca por un mocasín de ante.</span></div>
+          <div class="pill" data-en="Give me a better look">Dame un look mejor</div>
+        </div>
+      </div>
+      <div class="sticker"><b>−33%</b><span data-en="annual plan">plan anual</span></div>
     </div>
   </div>
 </div>
 
-<section id="como" class="dark-band">
-  <div class="wrap">
-    <h2 style="margin-bottom:36px" data-en="Three things, done well">Tres cosas, bien hechas</h2>
-    <div class="grid">
-      <div class="feat">
-        <h3 data-en="Rate my look">Valora mi look</h3>
-        <p class="sub" data-en="One photo and you get a score, what works and what to change before you leave.">Una foto y tienes nota, qué funciona y qué cambiar antes de salir.</p>
-      </div>
-      <div class="feat">
-        <h3 data-en="Quick look">Look rápido</h3>
-        <p class="sub" data-en="Pick the occasion and the style. Lynen dresses you for the weather outside.">Dices la ocasión y el estilo. Lynen te viste según el tiempo que hace.</p>
-      </div>
-      <div class="feat">
-        <h3 data-en="From a piece">Desde una prenda</h3>
-        <p class="sub" data-en="Show a piece you own and get complete looks built around it.">Enseñas una prenda tuya y te da looks completos alrededor de ella.</p>
-      </div>
+<section>
+  <div class="wrap two">
+    <div class="stack rise">
+      <div class="eyebrow" data-en="The problem">El problema</div>
+      <h2 class="h-sec"><span data-en="You change three times and still leave ">Te cambias tres veces y aun así sales </span><span class="mark" data-en="unsure.">con la duda.</span></h2>
+      <p class="lead" data-en="Nobody at home to ask, no time to try another option, and a wardrobe where you always end up wearing the same things.">Nadie en casa a quien preguntar, ni tiempo para probar otra opción, y un armario del que siempre acabas sacando lo mismo.</p>
     </div>
+    <ol class="num-list rise">
+      <li><span class="n">01</span><div><h3 data-en="You can't tell if it works">No sabes si combina</h3><p data-en="The mirror shows you the outfit, not whether the colours and the fit are right.">El espejo te enseña el conjunto, no si los colores y el encaje están bien.</p></div></li>
+      <li><span class="n">02</span><div><h3 data-en="You always wear the same">Siempre te pones lo mismo</h3><p data-en="Thinking up a different outfit for each plan takes time you don't have.">Pensar un look distinto para cada plan lleva un tiempo que no tienes.</p></div></li>
+      <li><span class="n">03</span><div><h3 data-en="Clothes you never wear">Ropa que no sabes con qué ponerte</h3><p data-en="That piece you liked in the shop and that has been in the wardrobe ever since.">Esa prenda que te gustó en la tienda y lleva en el armario desde entonces.</p></div></li>
+      <li class="answer"><div><h3 data-en="Lynen tells you before you leave">Lynen te lo dice antes de salir</h3><p data-en="A score, what to change and a full outfit, on your phone.">Una nota, qué cambiar y un look completo, en el móvil.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section id="planes">
+<section id="como" class="band" style="scroll-margin-top:64px">
   <div class="wrap">
-    <div class="head">
-      <h2 data-en="Plans">Planes</h2>
+    <div class="sec-head rise">
+      <div class="t">
+        <div class="eyebrow" data-en="How it works">Cómo funciona</div>
+        <h2 class="h-sec"><span data-en="Three ways to ">Tres formas de </span><span class="mark" data-en="get it right.">acertar.</span></h2>
+      </div>
+      <p data-en="You open the app, pick one and have the answer in seconds.">Abres la app, eliges una y tienes la respuesta en segundos.</p>
+    </div>
+    <ol class="grid3">
+      <li class="step rise">
+        <span class="n">01</span>
+        <h3 data-en="Rate my look">Valora mi look</h3>
+        <p data-en="One photo and you get a score, what works and what to change before you leave.">Una foto y tienes nota, qué funciona y qué cambiar antes de salir.</p>
+        <div class="chips"><span data-en="Colour">Color</span><span data-en="Fit">Encaje</span><span data-en="Footwear">Calzado</span><span data-en="Accessories">Accesorios</span></div>
+      </li>
+      <li class="step rise">
+        <span class="n">02</span>
+        <h3 data-en="Quick look">Look rápido</h3>
+        <p data-en="Pick the occasion and the style. Lynen dresses you for the weather outside.">Dices la ocasión y el estilo. Lynen te viste según el tiempo que hace.</p>
+        <div class="chips"><span data-en="Work">Trabajo</span><span data-en="Date">Cita</span><span data-en="Dinner">Cena</span><span data-en="Wedding">Boda</span><span data-en="Trip">Viaje</span></div>
+      </li>
+      <li class="step rise">
+        <span class="n">03</span>
+        <h3 data-en="From a piece">Desde una prenda</h3>
+        <p data-en="Show a piece you own and get complete looks built around it.">Enseñas una prenda tuya y te da looks completos alrededor de ella.</p>
+        <div class="chips"><span data-en="Your wardrobe">Tu armario</span><span data-en="Several options">Varias opciones</span></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="planes" style="scroll-margin-top:64px">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <div class="t">
+        <div class="eyebrow" data-en="Plans">Planes</div>
+        <h2 class="h-sec"><span data-en="Pick how far you want ">Elige hasta dónde quieres </span><span class="mark" data-en="to go.">llegar.</span></h2>
+      </div>
       <div class="toggle" role="group" aria-label="Facturación">
         <button type="button" id="m" aria-pressed="true" data-en="Monthly">Mensual</button>
         <button type="button" id="a" aria-pressed="false"><span data-en="Annual">Anual</span> <span class="tag">−33%</span></button>
       </div>
     </div>
-    <div class="grid">
-      <div class="plan">
-        <h3>Nota</h3>
-        <div class="price"><span data-m="2,99 €" data-a="2,00 €">2,99 €</span><small data-en=" /mo"> /mes</small></div>
+    <div class="grid3">
+      <div class="plan rise">
+        <div class="top"><h3>Nota</h3></div>
+        <div class="price"><span data-m="2,99 €" data-a="2,00 €">2,99 €</span><small data-en="/mo">/mes</small></div>
         <ul><li data-en="1 rating a day">1 valoración al día</li></ul>
         <p class="year" data-year="23,99 €"></p>
       </div>
-      <div class="plan">
-        <h3>Look</h3>
-        <div class="price"><span data-m="6,99 €" data-a="4,67 €">6,99 €</span><small data-en=" /mo"> /mes</small></div>
+      <div class="plan rise">
+        <div class="top"><h3>Look</h3></div>
+        <div class="price"><span data-m="6,99 €" data-a="4,67 €">6,99 €</span><small data-en="/mo">/mes</small></div>
         <ul><li data-en="3 ratings a day">3 valoraciones al día</li><li data-en="1 quick look a day + 2 tweaks">1 look rápido al día + 2 retoques</li></ul>
         <p class="year" data-year="55,99 €"></p>
       </div>
-      <div class="plan best">
-        <h3>Estilista <span class="tag" data-en="Most popular">Más popular</span></h3>
-        <div class="price"><span data-m="7,99 €" data-a="5,33 €">7,99 €</span><small data-en=" /mo"> /mes</small></div>
+      <div class="plan best rise">
+        <div class="top"><span class="tag" data-en="Most popular">Más popular</span><h3>Estilista</h3></div>
+        <div class="price"><span data-m="7,99 €" data-a="5,33 €">7,99 €</span><small data-en="/mo">/mes</small></div>
         <ul><li data-en="Unlimited ratings">Valoraciones sin límite</li><li data-en="5 looks a day with advanced options">5 looks al día con opciones avanzadas</li><li data-en="Looks built around a piece you own">Looks a partir de una prenda tuya</li></ul>
         <p class="year" data-year="63,99 €"></p>
       </div>
     </div>
-    <p class="sub" style="margin-top:20px;font-size:.95rem" data-en="Subscriptions are bought in the app and renew until you cancel from the App Store or Google Play.">Las suscripciones se contratan en la app y se renuevan hasta que canceles desde App Store o Google Play.</p>
+    <div class="under rise">
+      <a class="btn btn-accent" href="#descargar" data-en="Download Lynen">Descargar Lynen</a>
+      <p data-en="Subscriptions are bought in the app and renew until you cancel from the App Store or Google Play.">Las suscripciones se contratan en la app y se renuevan hasta que canceles desde App Store o Google Play.</p>
+    </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap grid">
-    <div class="quote"><p>“El mejor estilista en un click”</p><p class="sub" style="font-size:.95rem" data-en="App Store review">Reseña en App Store</p></div>
-    <div class="quote"><p>“Aplicación excepcional”</p><p class="sub" style="font-size:.95rem" data-en="App Store review">Reseña en App Store</p></div>
-    <div class="quote"><p>“Great app”</p><p class="sub" style="font-size:.95rem" data-en="App Store review">Reseña en App Store</p></div>
-  </div>
-</section>
-
-<section style="padding-top:0">
+<section class="band">
   <div class="wrap">
-    <h2 style="margin-bottom:20px" data-en="Questions">Preguntas</h2>
-    <details><summary data-en="Is Lynen paid?">¿Lynen es de pago?</summary><p data-en="Yes. There are three plans from €2.99 a month. With the annual plan the first week is free and you pay 33% less.">Sí. Hay tres planes desde 2,99 € al mes. Con el plan anual la primera semana es gratis y pagas un 33 % menos.</p></details>
-    <details><summary data-en="Can I cancel whenever I want?">¿Puedo cancelar cuando quiera?</summary><p data-en="Yes. The subscription is managed and cancelled from your App Store or Google Play account.">Sí. La suscripción se gestiona y se cancela desde tu cuenta de App Store o Google Play.</p></details>
-    <details><summary data-en="What happens to my photos?">¿Qué pasa con mis fotos?</summary><p data-en="Your photos are private. They are used to rate your outfit and detect your clothes, and you can delete your account and everything in it from the app.">Tus fotos son privadas. Se usan para valorar tu look y detectar tus prendas, y puedes borrar tu cuenta y todo su contenido desde la app.</p></details>
-    <details><summary data-en="Does it work on iPhone and Android?">¿Funciona en iPhone y Android?</summary><p data-en="Yes, Lynen is on the App Store and on Google Play.">Sí, Lynen está en App Store y en Google Play.</p></details>
+    <div class="sec-head rise">
+      <div class="t">
+        <div class="eyebrow" data-en="Reviews">Reseñas</div>
+        <h2 class="h-sec" data-en="What people who use it say">Lo que dicen quienes ya lo usan</h2>
+      </div>
+    </div>
+    <div class="grid3">
+      <figure class="quote rise"><span class="glyph" aria-hidden="true">“</span><blockquote>El mejor estilista en un click</blockquote><figcaption data-en="App Store review">Reseña en App Store</figcaption></figure>
+      <figure class="quote rise"><span class="glyph" aria-hidden="true">“</span><blockquote>Aplicación excepcional</blockquote><figcaption data-en="App Store review">Reseña en App Store</figcaption></figure>
+      <figure class="quote rise"><span class="glyph" aria-hidden="true">“</span><blockquote lang="en">Great app</blockquote><figcaption data-en="App Store review">Reseña en App Store</figcaption></figure>
+    </div>
   </div>
 </section>
+
+<section id="faq" style="scroll-margin-top:64px">
+  <div class="wrap faq">
+    <div class="stack rise">
+      <div class="eyebrow" data-en="Questions">Preguntas</div>
+      <h2 class="h-sec" data-en="Before you download">Antes de descargar</h2>
+      <p><span data-en="Anything else? Write to ">¿Algo más? Escribe a </span><a href="mailto:info@lynenapp.com">info@lynenapp.com</a></p>
+    </div>
+    <div class="rise">
+      <details><summary data-en="Is Lynen paid?">¿Lynen es de pago?</summary><p data-en="Yes. There are three plans from €2.99 a month. With the annual plan the first week is free and you pay 33% less.">Sí. Hay tres planes desde 2,99 € al mes. Con el plan anual la primera semana es gratis y pagas un 33 % menos.</p></details>
+      <details><summary data-en="Can I cancel whenever I want?">¿Puedo cancelar cuando quiera?</summary><p data-en="Yes. The subscription is managed and cancelled from your App Store or Google Play account.">Sí. La suscripción se gestiona y se cancela desde tu cuenta de App Store o Google Play.</p></details>
+      <details><summary data-en="What happens to my photos?">¿Qué pasa con mis fotos?</summary><p data-en="Your photos are private. They are used to rate your outfit and detect your clothes, and you can delete your account and everything in it from the app.">Tus fotos son privadas. Se usan para valorar tu look y detectar tus prendas, y puedes borrar tu cuenta y todo su contenido desde la app.</p></details>
+      <details><summary data-en="Does it work on iPhone and Android?">¿Funciona en iPhone y Android?</summary><p data-en="Yes, Lynen is on the App Store and on Google Play.">Sí, Lynen está en App Store y en Google Play.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="card" aria-hidden="true"><div class="eyebrow" data-en="Your score">Tu nota</div><div class="score">8,4</div><h4 data-en="Ready to go">Listo para salir</h4></div>
+  <div class="wrap rise">
+    <h2 data-en="What are you wearing today?">¿Qué te pones hoy?</h2>
+    <p data-en="Take a photo before you leave and find out in seconds.">Hazte una foto antes de salir y sal de dudas en segundos.</p>
+    <div class="cta">
+      <a class="btn btn-sand btn-lg" href="https://apps.apple.com/es/app/lynen/id6756376550" data-en="Download on the App Store">Descargar en App Store</a>
+      <a class="btn btn-line-light btn-lg" href="https://play.google.com/store/apps/details?id=com.lynen.app" data-en="Get it on Google Play">Descargar en Google Play</a>
+    </div>
+    <p class="note" data-en="From €2.99 a month · First week free on the annual plan">Desde 2,99 € al mes · Primera semana gratis con el plan anual</p>
+  </div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span data-en="Lynen · Made in Valencia">Lynen · Hecho en Valencia</span>
+    <a href="/" aria-label="Lynen"><img src="lynen-logo-v4.png" alt="Lynen" width="86" height="32"></a>
+    <span data-en="Made in Valencia">Hecho en Valencia</span>
     <nav aria-label="Pie">
       <a href="/outfit-de-la-semana/" data-en="Outfit of the week">Outfit de la semana</a>
       <a href="/privacy-policy.html" data-en="Privacy">Privacidad</a>
@@ -217,6 +414,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 
 <script>
 (function () {
+  document.documentElement.classList.add('js');
   // Language: ?lang= wins, then the last choice, then the browser. Spanish is the page as written.
   var q = new URLSearchParams(location.search).get('lang');
   var saved = null;
@@ -253,6 +451,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
   m.addEventListener('click', function () { bill(false); });
   a.addEventListener('click', function () { bill(true); });
   if (lang === 'en') apply('en');
+
+  // Content rises once as it enters the screen. Without IntersectionObserver everything is simply visible.
+  var rise = document.querySelectorAll('.rise');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach(function (n) { io.observe(n); });
+  } else {
+    rise.forEach(function (n) { n.classList.add('in'); });
+  }
 })();
 </script>
 </body>
