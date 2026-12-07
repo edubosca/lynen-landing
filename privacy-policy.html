@@ -1,140 +1,243 @@
-const PrivacyPolicyEN = () => {
-  return (
-    <main className="max-w-3xl mx-auto px-4 py-10 text-sm leading-relaxed">
-      <h1 className="text-2xl font-semibold mb-6">Privacy Policy</h1>
-      <p className="mb-4 text-gray-600">Last updated: December 3, 2025</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16284C">
+<title>Política de privacidad · Lynen</title>
+<meta name="description" content="Qué datos trata Lynen, para qué, con quién y cómo ejercer tus derechos.">
+<link rel="canonical" href="https://www.lynenapp.com/privacy-policy.html">
+<link rel="icon" type="image/png" href="/favicon-v4.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#16284C;--ink:#EFE8DA;--sub:#C9C1AE;--accent:#FFB547;--card:#1D3159;--line:rgb(239 232 218 / .16);
+  --display:"Gloock",Georgia,serif;--sans:"Instrument Sans",-apple-system,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:40px}
+.logo{display:block;width:104px;height:auto}
+.lang{color:var(--ink);font:500 .875rem var(--sans);text-decoration:underline}
+h1{font:400 clamp(2.4rem,7vw,3.4rem)/1.05 var(--display);margin:0 0 12px;letter-spacing:-.01em}
+h2{font:400 1.6rem/1.2 var(--display);margin:48px 0 12px}
+h3{font:600 1rem/1.4 var(--sans);margin:24px 0 6px}
+p,li{color:var(--ink)}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+.meta{color:var(--sub);font-size:.9375rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:.9375rem}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--sub);font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase}
+a{color:var(--ink)}
+nav.toc{columns:2;column-gap:24px;font-size:.9375rem;margin:24px 0}
+nav.toc a{display:block;padding:3px 0;color:var(--sub)}
+hr{border:0;border-top:1px solid var(--line);margin:72px 0 0}
+@media (max-width:560px){nav.toc{columns:1}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="/"><img class="logo" src="/lynen-logo-v4.png" alt="Lynen" width="104" height="39"></a>
+  <a class="lang" href="#en" lang="en">English</a>
+</header>
 
-      <p className="mb-4">
-        This Privacy Policy explains how we collect, use and protect your personal data when you use the Lynen web and
-        mobile application (hereinafter, “Lynen”, “we”, or “the app”), in accordance with Regulation (EU) 2016/679
-        (General Data Protection Regulation – GDPR).
-      </p>
+<article lang="es">
+<h1>Política de privacidad</h1>
+<p class="meta">Última actualización: 7 de diciembre de 2026 · Se aplica a la app Lynen (iOS y Android) y a lynenapp.com.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">1. Data Controller</h2>
-      <p className="mb-4">
-        Controller: <strong>Eduardo Boscá Ballester</strong>
-        <br />
-        Address: <strong>Calle El Bachiller, 26, 46010, Valencia, Spain</strong>
-        <br />
-        Contact email: <strong>info@lynenapp.com</strong>
-      </p>
+<div class="box">
+  <p><strong>En corto.</strong> Usamos tus fotos y tus respuestas para valorar tus looks y proponerte otros. Las fotos las analiza la inteligencia artificial de Google (Gemini), que no las usa para entrenar sus modelos. No vendemos tus datos ni hay publicidad. Los pagos los gestionan Apple o Google: nunca vemos tu tarjeta. Puedes borrar tu cuenta y todo lo que contiene desde la app, en Perfil.</p>
+</div>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">2. Data We Collect</h2>
-      <p className="mb-2">We may process the following categories of data:</p>
-      <ul className="list-disc ml-6 mb-4">
-        <li>Account data: email address, name or username, encrypted password.</li>
-        <li>
-          User-generated content: outfit photos, clothing descriptions, ratings, comments and any other information you
-          voluntarily provide through the app.
-        </li>
-        <li>
-          Technical data: IP address, device identifiers, operating system, app version, usage logs and error logs.
-        </li>
-        <li>
-          Preferences: language, style preferences, body-related inputs or other configuration options used to
-          personalize recommendations.
-        </li>
-      </ul>
+<nav class="toc" aria-label="Contenido">
+  <a href="#responsable">1. Quién es el responsable</a>
+  <a href="#datos">2. Qué datos tratamos y para qué</a>
+  <a href="#fotos">3. Tus fotos y la inteligencia artificial</a>
+  <a href="#pagos">4. Pagos y suscripciones</a>
+  <a href="#invitado">5. Antes de crear la cuenta</a>
+  <a href="#uso">6. Datos de uso y errores</a>
+  <a href="#ubicacion">7. Ubicación aproximada</a>
+  <a href="#correos">8. Correos y notificaciones</a>
+  <a href="#proveedores">9. Con quién los compartimos</a>
+  <a href="#transferencias">10. Transferencias fuera de la UE</a>
+  <a href="#plazos">11. Cuánto tiempo los guardamos</a>
+  <a href="#derechos">12. Tus derechos</a>
+  <a href="#edad">13. Edad mínima</a>
+  <a href="#cambios">14. Cambios en esta política</a>
+</nav>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">3. Purposes and Legal Basis of Processing</h2>
-      <ul className="list-disc ml-6 mb-4">
-        <li>
-          <strong>Account creation and service provision</strong>: to allow you to register, authenticate and use the
-          core features of Lynen, including AI-powered outfit analysis and recommendations.
-          <br />
-          Legal basis: performance of a contract (Art. 6.1.b GDPR).
-        </li>
-        <li>
-          <strong>AI-based image and content processing</strong>: to analyze uploaded outfit photos and related
-          descriptions in order to generate ratings and personalized style recommendations as part of the service.
-          <br />
-          Legal basis: performance of a contract (Art. 6.1.b GDPR).
-        </li>
-        <li>
-          <strong>Optional social features</strong> (competitions, rankings, sharing): to include your content in public
-          or semi-public features only when you explicitly choose to participate.
-          <br />
-          Legal basis: consent (Art. 6.1.a GDPR).
-        </li>
-        <li>
-          <strong>Product improvement and analytics</strong>: aggregated or anonymized data to understand usage and
-          improve the app.
-          <br />
-          Legal basis: legitimate interest (Art. 6.1.f GDPR).
-        </li>
-        <li>
-          <strong>Service-related communications</strong>: important notifications related to security, functionality or
-          changes to the service.
-          <br />
-          Legal basis: performance of a contract (Art. 6.1.b GDPR).
-        </li>
-      </ul>
+<h2 id="responsable">1. Quién es el responsable</h2>
+<p>Eduardo Boscá Ballester, Calle El Bachiller, 26, 46010 Valencia (España). Para cualquier cosa sobre tus datos: <a href="mailto:info@lynenapp.com">info@lynenapp.com</a>.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">4. Image Processing</h2>
-      <p className="mb-4">
-        Outfit photos you upload may contain personal data, including your image. These images are processed solely to:
-      </p>
+<h2 id="datos">2. Qué datos tratamos y para qué</h2>
+<table>
+  <thead><tr><th>Datos</th><th>Para qué</th><th>Base legal</th></tr></thead>
+  <tbody>
+    <tr><td>Cuenta: correo, contraseña cifrada o el identificador de Apple o Google si entras con ellos, y el nombre si nos lo das.</td><td>Crear y mantener tu cuenta e iniciar sesión.</td><td>Contrato</td></tr>
+    <tr><td>Respuestas del inicio (qué quieres conseguir, ocasiones, estilos) y lo que pones en «Sobre ti» (qué ropa llevas, complexión y corte que prefieres).</td><td>Personalizar notas y looks.</td><td>Contrato</td></tr>
+    <tr><td>Fotos que subes y lo que se obtiene de ellas: prendas detectadas, notas, comentarios y looks generados.</td><td>Darte el servicio de la app (ver apartado 3).</td><td>Contrato</td></tr>
+    <tr><td>Tu historial: looks, comparaciones, qué días marcas como puestos y cuántos usos llevas cada día.</td><td>Enseñarte tu historial y aplicar los límites de tu plan.</td><td>Contrato</td></tr>
+    <tr><td>Suscripción: plan, periodo, fechas de compra, renovación y fin de la prueba gratis.</td><td>Darte acceso a tu plan y avisarte antes de que acabe la prueba.</td><td>Contrato</td></tr>
+    <tr><td>Datos de uso y errores de la app.</td><td>Entender qué funciona, arreglar fallos y mejorar la app.</td><td>Interés legítimo (puedes desactivarlo)</td></tr>
+    <tr><td>Ubicación aproximada, solo si das permiso.</td><td>Adaptar el look al tiempo que hace.</td><td>Consentimiento</td></tr>
+    <tr><td>Lo que nos escribes: opiniones desde la app y correos.</td><td>Responderte y mejorar Lynen.</td><td>Interés legítimo</td></tr>
+  </tbody>
+</table>
+<p>No tomamos decisiones con efectos legales sobre ti de forma automatizada. Las notas y los looks son sugerencias de estilo.</p>
 
-      <ul className="list-disc ml-6 mb-4">
-        <li>Display your outfits within your private account.</li>
-        <li>Generate AI-based ratings and style recommendations.</li>
-        <li>Enable participation in competitions or rankings, only when you explicitly opt in.</li>
-      </ul>
+<h2 id="fotos">3. Tus fotos y la inteligencia artificial</h2>
+<ul>
+  <li>Para valorar un look, comparar dos, detectar tus prendas o proponerte un look, la foto y el texto necesario se envían a la API de Gemini de Google. Usamos el servicio de pago de Google, en el que Google no usa tus fotos ni las respuestas para entrenar o mejorar sus modelos. Google puede conservarlos un tiempo limitado para detectar abusos, según sus condiciones.</li>
+  <li><strong>Fotos que guardamos:</strong> las de las valoraciones y las de «¿Cuál de los dos?», para que las veas en tu historial. Están en un espacio privado: solo tu cuenta puede verlas, con enlaces que caducan.</li>
+  <li><strong>Fotos que no guardamos:</strong> las que subes al principio para conocer tu armario. Se analizan y solo guardamos las prendas detectadas (tipo y color).</li>
+  <li><strong>«Mejora este look»</strong> crea una versión editada de tu propia foto con otras prendas. Esa imagen también es privada.</li>
+  <li>Los looks generados sin tu foto son imágenes de estudio sin personas reales; se guardan con un enlace difícil de adivinar.</li>
+  <li>No hacemos reconocimiento facial, no identificamos a las personas de las fotos y no usamos tus fotos para entrenar modelos propios.</li>
+  <li>Si compartes tu nota en redes, la imagen la generas tú en el móvil y decides dónde publicarla.</li>
+</ul>
 
-      <p className="mb-4">
-        We do not use your images for biometric identification, facial recognition or profiling beyond the purposes
-        described above. You may delete your photos or your entire account at any time through the app.
-      </p>
+<h2 id="pagos">4. Pagos y suscripciones</h2>
+<p>Las suscripciones se compran con tu cuenta de Apple (App Store) o de Google (Google Play), que cobran y guardan tus datos de pago. Nosotros no vemos ni guardamos tu tarjeta. RevenueCat recibe de la tienda la información de la suscripción (producto, fechas, estado y país de la tienda) asociada a tu identificador de Lynen, para saber qué plan tienes. Para cancelar o cambiar de plan se usan los ajustes de suscripciones de la tienda.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">5. Service Providers and International Transfers</h2>
-      <p className="mb-4">We rely on third-party service providers to operate Lynen, including:</p>
-      <ul className="list-disc ml-6 mb-4">
-        <li>Hosting and database services (e.g., Supabase, Vercel).</li>
-        <li>AI and machine learning service providers for image and text processing.</li>
-        <li>Analytics and error monitoring tools.</li>
-      </ul>
+<h2 id="invitado">5. Antes de crear la cuenta</h2>
+<p>Durante el inicio creamos una sesión de invitado sin correo para guardar tus respuestas y tu armario. Si después creas la cuenta, lo pasamos a ella. Si no la creas, la sesión de invitado y sus datos se borran automáticamente a los 7 días de no usarla.</p>
 
-      <p className="mb-4">
-        Some providers may be located outside the European Economic Area. In such cases, appropriate safeguards are
-        applied, including Standard Contractual Clauses approved by the European Commission.
-      </p>
+<h2 id="uso">6. Datos de uso y errores</h2>
+<p>Usamos PostHog (servidores en la Unión Europea) para saber qué pantallas se usan, dónde se atasca la gente y qué errores da la app. Se envían eventos como «ha visto los planes» o «ha valorado un look», junto con el modelo de móvil, el sistema, la versión de la app y tu identificador de cuenta. No se envían tus fotos, tu correo ni tu nombre, no grabamos la pantalla y PostHog no guarda tu dirección IP. Puedes desactivarlo en Perfil › Datos de uso.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">6. Data Retention</h2>
-      <p className="mb-4">
-        We retain personal data for as long as your account remains active. You may request deletion of your account and
-        associated data at any time. Certain data may be retained in a restricted form where required to comply with
-        legal obligations.
-      </p>
+<h2 id="ubicacion">7. Ubicación aproximada</h2>
+<p>Si das permiso, al pedir un look la app envía tu ubicación redondeada a unos 1&nbsp;km para consultar el tiempo en Open-Meteo. La consulta sale de nuestro servidor, sin datos tuyos; no guardamos la ubicación, solo el resumen del tiempo junto al look. Puedes quitar el permiso en los ajustes del móvil.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">7. Your Rights</h2>
-      <ul className="list-disc ml-6 mb-4">
-        <li>Right of access.</li>
-        <li>Right to rectification.</li>
-        <li>Right to erasure (“right to be forgotten”).</li>
-        <li>Right to restriction or objection to processing.</li>
-        <li>Right to data portability.</li>
-        <li>Right to withdraw consent at any time, where applicable.</li>
-      </ul>
+<h2 id="correos">8. Correos y notificaciones</h2>
+<ul>
+  <li>Te enviamos correos de servicio: cambio de contraseña y, si empiezas una prueba gratis, un aviso 2 días antes de que acabe.</li>
+  <li>Si ya eras usuario, podemos escribirte sobre novedades de Lynen. Cada correo explica cómo dejar de recibirlos.</li>
+  <li>Los avisos dentro del móvil (recordatorio diario, fin de la prueba) se programan en tu propio móvil. Puedes quitarlos en Perfil o en los ajustes del móvil.</li>
+</ul>
 
-      <p className="mb-4">
-        To exercise your rights, contact us at <strong>info@lynenapp.com</strong>. We may request additional information
-        if necessary to verify your identity. You also have the right to lodge a complaint with your local data
-        protection authority.
-      </p>
+<h2 id="proveedores">9. Con quién los compartimos</h2>
+<p>No vendemos ni cedemos tus datos. Solo los tratan estos proveedores, por encargo nuestro y para lo que se indica:</p>
+<table>
+  <thead><tr><th>Proveedor</th><th>Para qué</th><th>Dónde</th></tr></thead>
+  <tbody>
+    <tr><td>Supabase</td><td>Base de datos, archivos e inicio de sesión</td><td>UE (Irlanda)</td></tr>
+    <tr><td>Google (API de Gemini)</td><td>Analizar fotos y generar notas y looks</td><td>Google, global</td></tr>
+    <tr><td>Apple y Google</td><td>Inicio de sesión con Apple o Google, pagos de las tiendas</td><td>Global</td></tr>
+    <tr><td>RevenueCat</td><td>Estado de las suscripciones</td><td>EE.&nbsp;UU.</td></tr>
+    <tr><td>PostHog</td><td>Datos de uso y errores</td><td>UE (Alemania)</td></tr>
+    <tr><td>Resend</td><td>Envío de correos</td><td>EE.&nbsp;UU.</td></tr>
+    <tr><td>Expo (EAS)</td><td>Distribuir actualizaciones de la app</td><td>EE.&nbsp;UU.</td></tr>
+    <tr><td>Open-Meteo</td><td>Tiempo para la ubicación aproximada (sin datos tuyos)</td><td>Europa</td></tr>
+  </tbody>
+</table>
+<p>También podemos comunicar datos cuando la ley nos obligue.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">8. Security</h2>
-      <p className="mb-4">
-        We implement appropriate technical and organizational measures to protect personal data against unauthorized
-        access, loss or misuse. However, no system can be guaranteed to be completely secure.
-      </p>
+<h2 id="transferencias">10. Transferencias fuera de la UE</h2>
+<p>Cuando un proveedor trata datos fuera del Espacio Económico Europeo, lo hace con las garantías del RGPD: el Marco de Privacidad de Datos UE-EE.&nbsp;UU. cuando el proveedor está adherido o las cláusulas contractuales tipo de la Comisión Europea.</p>
 
-      <h2 className="text-lg font-semibold mt-6 mb-2">9. Changes to This Policy</h2>
-      <p className="mb-4">
-        We may update this Privacy Policy to reflect legal, technical or operational changes. Significant updates will
-        be communicated through the app or by email where appropriate.
-      </p>
-    </main>
-  );
-};
+<h2 id="plazos">11. Cuánto tiempo los guardamos</h2>
+<ul>
+  <li>Cuenta, fotos guardadas e historial: mientras tengas la cuenta. Al borrarla desde la app se eliminan la cuenta, tus fotos, tus looks y tu armario.</li>
+  <li>Sesiones de invitado: 7 días sin uso.</li>
+  <li>Datos de la suscripción: lo que exija la normativa fiscal y contable.</li>
+  <li>Datos de uso y opiniones: solo el tiempo que nos sirvan para mejorar la app.</li>
+</ul>
 
-export default PrivacyPolicyEN;
+<h2 id="derechos">12. Tus derechos</h2>
+<p>Puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a un tratamiento, limitarlo o recibirlos en un formato portable, escribiendo a <a href="mailto:info@lynenapp.com">info@lynenapp.com</a>. Te contestamos en un mes como máximo. Si das un consentimiento, puedes retirarlo cuando quieras. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
+
+<h2 id="edad">13. Edad mínima</h2>
+<p>Lynen es para mayores de 18 años. Si sabemos que una cuenta es de un menor, la borramos.</p>
+
+<h2 id="cambios">14. Cambios en esta política</h2>
+<p>Si cambiamos algo importante, lo avisaremos en la app o por correo antes de que se aplique. La fecha de arriba indica la última versión.</p>
+</article>
+
+<hr>
+
+<article id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="meta">Last updated: 7 December 2026 · Applies to the Lynen app (iOS and Android) and lynenapp.com. If this English version and the Spanish one differ, the Spanish one prevails.</p>
+
+<div class="box">
+  <p><strong>In short.</strong> We use your photos and your answers to rate your outfits and suggest others. Google's AI (Gemini) analyses the photos and does not use them to train its models. We don't sell your data and there are no ads. Apple or Google handle payments: we never see your card. You can delete your account and everything in it from the app, in Profile.</p>
+</div>
+
+<h2>1. Who is responsible</h2>
+<p>Eduardo Boscá Ballester, Calle El Bachiller, 26, 46010 Valencia (Spain). Anything about your data: <a href="mailto:info@lynenapp.com">info@lynenapp.com</a>.</p>
+
+<h2>2. What data we process and why</h2>
+<ul>
+  <li><strong>Account</strong> (email, encrypted password, or your Apple or Google identifier, and your name if you give it): to run your account. Basis: contract.</li>
+  <li><strong>Onboarding answers and «About you»</strong> (goal, occasions, styles, what clothes you wear, build and preferred fit): to personalise ratings and outfits. Basis: contract.</li>
+  <li><strong>Photos you upload</strong> and what comes from them (detected garments, scores, comments, generated outfits): to provide the app (see section 3). Basis: contract.</li>
+  <li><strong>Your history</strong> (outfits, comparisons, days you mark as worn, daily usage): to show your history and apply your plan's limits. Basis: contract.</li>
+  <li><strong>Subscription</strong> (plan, period, purchase, renewal and trial end dates): to give you access and remind you before the trial ends. Basis: contract.</li>
+  <li><strong>Usage data and app errors</strong>: to understand what works and fix bugs. Basis: legitimate interest; you can turn it off.</li>
+  <li><strong>Approximate location</strong>, only with your permission: to fit the outfit to the weather. Basis: consent.</li>
+  <li><strong>What you write to us</strong> (in-app feedback, emails): to answer and improve Lynen. Basis: legitimate interest.</li>
+</ul>
+<p>We make no automated decisions with legal effects on you. Scores and outfits are style suggestions.</p>
+
+<h2>3. Your photos and AI</h2>
+<ul>
+  <li>To rate an outfit, compare two, detect your garments or suggest an outfit, the photo and the text needed are sent to Google's Gemini API. We use Google's paid service, under which Google does not use your photos or the responses to train or improve its models. Google may keep them for a limited time to detect abuse, under its terms.</li>
+  <li><strong>Photos we keep:</strong> rated photos and «Which of the two?» photos, so you can see them in your history. They are stored privately: only your account can see them, through links that expire.</li>
+  <li><strong>Photos we don't keep:</strong> the ones you upload at the start so we learn your wardrobe. They are analysed and we only keep the detected garments (type and colour).</li>
+  <li><strong>«Improve this outfit»</strong> creates an edited version of your own photo with different clothes. That image is private too.</li>
+  <li>Outfits generated without your photo are studio images with no real people; they are stored behind a hard-to-guess link.</li>
+  <li>We don't do facial recognition, we don't identify the people in photos and we don't train our own models with your photos.</li>
+  <li>If you share your score on social media, you create the image on your phone and choose where to post it.</li>
+</ul>
+
+<h2>4. Payments and subscriptions</h2>
+<p>Subscriptions are bought with your Apple (App Store) or Google (Google Play) account, which charge you and keep your payment details. We never see or store your card. RevenueCat receives the subscription information from the store (product, dates, status and store country) linked to your Lynen identifier, so we know your plan. You cancel or change plan in the store's subscription settings.</p>
+
+<h2>5. Before you create an account</h2>
+<p>During onboarding we create a guest session without an email to keep your answers and wardrobe. If you then create the account, we move them to it. If you don't, the guest session and its data are deleted automatically after 7 days without use.</p>
+
+<h2>6. Usage data and errors</h2>
+<p>We use PostHog (servers in the European Union) to learn which screens are used, where people get stuck and which errors the app hits. We send events such as «saw the plans» or «rated an outfit», with the phone model, operating system, app version and your account identifier. We don't send your photos, email or name, we don't record the screen, and PostHog does not keep your IP address. You can turn it off in Profile › Usage data.</p>
+
+<h2>7. Approximate location</h2>
+<p>With your permission, when you ask for an outfit the app sends your location rounded to about 1&nbsp;km to check the weather on Open-Meteo. The request comes from our server, without any of your data; we don't keep the location, only the weather summary with the outfit. You can remove the permission in your phone settings.</p>
+
+<h2>8. Emails and notifications</h2>
+<ul>
+  <li>We send service emails: password reset and, if you start a free trial, a reminder 2 days before it ends.</li>
+  <li>If you were already a user, we may write to you about what's new in Lynen. Every email explains how to stop them.</li>
+  <li>In-app reminders (daily reminder, trial end) are scheduled on your own phone. You can turn them off in Profile or in your phone settings.</li>
+</ul>
+
+<h2>9. Who we share it with</h2>
+<p>We don't sell or hand over your data. Only these providers process it, on our behalf and for what is listed: Supabase (database, files and sign-in; EU, Ireland), Google Gemini API (analysing photos and generating scores and outfits), Apple and Google (sign-in and store payments), RevenueCat (subscription status; US), PostHog (usage data and errors; EU, Germany), Resend (sending emails; US), Expo EAS (delivering app updates; US) and Open-Meteo (weather for the approximate location, without your data; Europe). We may also disclose data when the law requires it.</p>
+
+<h2>10. Transfers outside the EU</h2>
+<p>When a provider processes data outside the European Economic Area, it does so with GDPR safeguards: the EU-US Data Privacy Framework where the provider is certified, or the European Commission's standard contractual clauses.</p>
+
+<h2>11. How long we keep it</h2>
+<ul>
+  <li>Account, kept photos and history: while you have the account. Deleting it in the app removes the account, your photos, your outfits and your wardrobe.</li>
+  <li>Guest sessions: 7 days without use.</li>
+  <li>Subscription records: as long as tax and accounting rules require.</li>
+  <li>Usage data and feedback: only as long as they help us improve the app.</li>
+</ul>
+
+<h2>12. Your rights</h2>
+<p>You can ask to access, correct or delete your data, object to or restrict its processing, or receive it in a portable format, by writing to <a href="mailto:info@lynenapp.com">info@lynenapp.com</a>. We reply within a month. You can withdraw any consent at any time. If you think we have not handled your data properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">aepd.es</a>) or your local authority.</p>
+
+<h2>13. Minimum age</h2>
+<p>Lynen is for people aged 18 and over. If we learn that an account belongs to a minor, we delete it.</p>
+
+<h2>14. Changes to this policy</h2>
+<p>If we change something important, we will tell you in the app or by email before it applies. The date at the top shows the latest version.</p>
+</article>
+</main>
+</body>
+</html>
